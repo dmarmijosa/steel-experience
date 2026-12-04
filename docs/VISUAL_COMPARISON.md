@@ -2,40 +2,45 @@
 
 **Audit Date:** 2026-12-04  
 **Auditor:** `@verifier`  
-**Compared Sources:**
-1. **Reference Video Keyframes:** `docs/frames/contact_sheet_overview.jpg` & `docs/frames/frame_001.jpg` – `frame_047.jpg`
-2. **Angular 21 Live WebGL App:** Playwright `1920×1080` screenshots (`tests/test-results/visual-desktop/s01-*.png` – `s09-*.png`) & `390×844` mobile screenshots (`tests/test-results/visual-mobile/`)
-3. **HyperFrames Master Render:** Extracted frames (`/tmp/verify-frames/hf_s01.jpg`, `hf_s02.jpg`, `hf_s06_true.jpg`, `hf_s07_true.jpg`, `hf_s08_true.jpg`, `hf_s09.jpg`) from `hyperframes/renders/steel-experience-master.mp4` (`1920×1080 @ 30fps`)
+**Verified Commit:** `main` (`9e5481c`)  
+**Compared Visual Sources:**
+1. **Original Reference Video:** Equivalent timestamps extracted from `references/6517046f9f2c496683f15350a7733062.MP4` (`ref_s01.jpg`–`ref_s09.jpg`) + `docs/frames/contact_sheet_overview.jpg`
+2. **Freshly Rendered HyperFrames MP4:** Extracted from fresh audit render `/tmp/verify-render/steel-audit-render.mp4` (`fresh_s01.jpg`–`fresh_s09.jpg`, `1920×1080 @ 30fps`)
+3. **Live Angular 21 WebGL App (4 Form Factors):**
+   - Desktop `1920×1080` (`desktop-s01.png`–`desktop-s09.png` & `tests/test-results/visual-desktop/`)
+   - Tablet Portrait `768×1024` (`tablet-portrait-s01.png`–`s09.png`)
+   - Tablet Landscape `1024×768` (`tablet-landscape-s01.png`–`s09.png`)
+   - Mobile `390×844` (`mobile-s01.png`–`s09.png` & `tests/test-results/visual-mobile/`)
 
 ---
 
-## 1. Visual Fidelity Scorecard (S01–S09)
+## 1. Scene-by-Scene Side-by-Side Fidelity Matrix (S01–S09)
 
-| Scene | Reference Keyframes | Angular WebGL App (`1920×1080`) | HyperFrames MP4 (`1920×1080`) | Visual Fidelity Rating | Key Visual Notes |
-| :---: | :--- | :--- | :--- | :---: | :--- |
-| **S01** | `frame_001`–`005` | `s01-hero.png` | `hf_s01.jpg` | **High** | Red lattice crane mast, rigged black `I`-cube with glowing `#F28C28` glyph, `N [I] VEL`, `GRUPO CONSTRUCTOR`, top-right blurb, `DESLIZA PARA LEVANTAR LA I ↓`, crimson `Pide presupuesto •` pill all match reference palette & hierarchy. See Delta #1 on `V` kerning & boom framing. |
-| **S02** | `frame_006`–`009` | `s02-steel-spec.png` | `hf_s02.jpg` | **Very High** | Symmetrical dual red crane masts flanking frontal NIVEL truck over `#121626` lower spec band, red hairline `NIVEL 300 / 300 × 150 mm, S355` I-beam blueprint, editorial copy (`estructuras` in `#DC2614`), and bold `ESTRUCTURAS DE ACERO` marquee closely match `frame_008`. |
-| **S03** | `frame_010`–`013` | `s03-disciplines.png`, `s03-kpis.png` | `s03` composition | **Very High** | Crisp 90° side-profile NIVEL truck with diagonal safety-orange/crimson livery above dark steel band; 3-card deck (`Hormigón` light / `Acero` navy / `Obra civil` red) and KPI counters (`17`, `234–237`, `0` in `#DC2614`, `"¿Tienes algo pesado que levantar?"`) plus stroked `HORMIGÓN` marquee match reference layout and typography. |
-| **S04** | `frame_014`–`016` | `s04-highway-portal.png` | `s04` composition | **High** | Perspective asphalt highway with white dashed centerline, 180° hinged rear truck doors opened wide, glowing cyan-blue perimeter frame and deep cobalt (`#18348C`) portal interior cleanly reproduce the spatial transition. |
-| **S05** | `frame_017`–`019` | `s05-coastal-boulevard.png` | `s05` composition | **High** | Palm-lined coastal road, white atmospheric fog, streetlamps, city massing blocks, red tower crane, and left-aligned `"De un solar vacío a una torre de 15 plantas."` editorial copy align cleanly with `frame_019`. |
-| **S06** | `frame_020`–`026` | `s06-tower-telemetry.png` | `hf_s06_true.jpg` | **Very High** | Procedural 15-story tower with translucent safety-orange formwork shroud, day-to-sunset-to-dusk sky gradient (warm golden-hour transition clearly visible in `s06-tower-telemetry.png`), and right-aligned `DÍA 456 / 485` milestone checklist (`Cimentación`, `Estructura`, `Cerramientos`, `Entrega de llaves`) with red progress bar match `frame_024` faithfully. |
-| **S07** | `frame_027`–`033` | `s07-nivel09-cutaway.png` | `hf_s07_true.jpg` | **Very High** | Deep twilight navy (`#0D1530`) night scene, illuminated tower windows, extracted `Nivel 09` cutaway slab with wood-toned interior floor and partition walls, bottom-left `NIVEL 09 / Del forjado a la llave / SEMANA DE OBRA 12–13` HUD (`Suelos · Tabiquería · Mobiliario`), and 4 live 3D-projected room badges (`Salón 49 m²`, `Dormitorio 21 m²`, `Cocina abierta`, `Terraza 22 m²`) accurately track the 3D geometry. |
-| **S08** | `frame_034`–`038` | `s08-machinery-editorial.png` | `hf_s08_true.jpg` | **Good / Split** | HyperFrames (`hf_s08_true.jpg`) composites the 3D orange wheel loader across the diagonal `#DC2614` slash with `HECHOS PARA EL TRABAJO PESADO.` and steel-navy `Pide presupuesto •` CTA closely matching `frame_036`. Angular WebGL (`s08-machinery-editorial.png`) displays crisp typography, red diagonal band, and architectural silhouette/excavator backdrop, but obscures the 3D wheel loader behind the opaque DOM split (see Delta #2). |
-| **S09** | `frame_040`–`047` | `s09-fleet-outro.png` | `hf_s09.jpg` | **High** | 3/4 hero NIVEL truck on clean cool-silver studio backdrop, `FLOTA PROPIA.` / `EQUIPOS PROPIOS.` stacked display lockup, steel-navy `Pide presupuesto •` pill, and bottom footer strip (`NIVEL · GRUPO CONSTRUCTOR` / `MANILVA — NERJA`) deliver a clean terminal frame. |
-
----
-
-## 2. Color, Typography & Layout Consistency
-
-- **Calibrated Palette:** Both WebGL and HyperFrames consistently adhere to `docs/DESIGN_SYSTEM.md`: `#DC2614` signal red, `#121626` deep steel navy, `#E8EDF2` studio fog, `#F28C28` safety orange, and `#0D1530` night sky.
-- **Typography & Tabular Numerals:** Bold grotesque headlines, tracked uppercase monospace eyebrows (`RESIDENCIAL LAS ADELFAS, ESTEPONA`, `NIVEL 09`, `SEMANA DE OBRA`), and crisp tabular numerals (`17`, `237`, `0`, `485`, `12`) render with zero jitter or layout shift.
-- **Mobile Responsiveness (`390×844`):** Verified via `s01-hero-mobile.png` through `s09-fleet-outro-mobile.png` — zero horizontal overflow, clean vertical stacking, legible `Pide presupuesto •` CTA, and non-blank WebGL frames across all tested mobile scenes.
+| Scene | Timestamp | Reference (`references/...MP4`) | Fresh HyperFrames Render (`1920×1080`) | Live Angular WebGL (`1920×1080`) | Fidelity | Honest Delta / Notes |
+| :---: | :---: | :--- | :--- | :--- | :---: | :--- |
+| **S01** | `1.0s` | Red crane boom & mast, black rigged `I`-cube with glowing orange `I`, `N [I] VEL`, `GRUPO CONSTRUCTOR`, crimson pill CTA | `fresh_s01.jpg`: Clean horizontal clearance around `I`-block, frosted nav pill, crisp red mast & rigging | `s01-hero.png`: Accurate palette, copy, rigging, & scroll cue | **High** | **P2:** In Angular WebGL (`s01-hero.png`), `V` of `VEL` slightly overlaps right edge of `I`-block; crane horizontal boom sits just above desktop top frustum (visible on tablet/mobile). |
+| **S02** | `3.5s` | Dual red crane masts framing frontal truck over dark `#121626` steel spec band, red I-beam blueprint, `ESTRUCTURAS DE ACERO` marquee | `fresh_s02.jpg`: Symmetrical masts, frontal truck, `#121626` band, red `NIVEL 300` blueprint & bold marquee | `s02-steel-spec.png`: Near 1:1 structural match with `Ver obras` / `Contacto` ghost pills | **Very High** | Clean alignment across desktop, tablet portrait (`tablet-portrait-s02.png`), and mobile. |
+| **S03** | `5.0s–6.0s` | 90° side-profile NIVEL truck, 3-card discipline deck (`Hormigón`/`Acero`/`Obra civil`), KPI counters (`17`, `237`, `0`) | `s03-disciplines-kpi` composition | `s03-disciplines.png`, `s03-kpis.png`: Crisp profile livery, 3 color-coded cards, tabular KPIs, stroked `HORMIGÓN` marquee | **Very High** | Faithfully matches reference typography, card hierarchy, and dual-fill/stroke marquee. |
+| **S04** | `7.5s` | Open 180° rear truck doors on asphalt highway revealing glowing cyan-blue/cobalt cargo portal | `fresh_s04.jpg`: Open doors, cyan frame, cobalt interior, road dashes, subtle `NIVEL 300 / 22G1` badge | `s04-highway-portal.png`: Identical 3D portal & highway geometry | **High** | Reference shows orange `I`-graphic on open door interior/exterior edges and deeper perspective light beams; procedural version cleanly communicates the spatial portal transition. |
+| **S05** | `8.8s` | Palm-lined coastal boulevard emerging from white fog, red tower crane, left editorial copy | `s05-coastal` composition | `s05-coastal-boulevard.png`: Instanced palms, streetlamps, fogged road, crane, & Estepona copy | **High** | Faithful camera elevation and fog depth. |
+| **S06** | `11.8s` | 15-story tower rising with orange formwork shroud, `DÍA 456–589` checklist & red progress bar, day-to-dusk sky | `fresh_s06.jpg`: Rising tower, orange shroud, `DÍA 456` dark telemetry card, coastal palms | `s06-tower-telemetry.png`, `tablet-landscape-s06.png`: Warm golden-hour sky transition, `DÍA 485 / 376` checklist | **Very High** | One of the strongest scenes across all viewports; sunset-to-dusk lighting transition is crisp and cinematic. |
+| **S07** | `15.5s` | Midnight `#0D1530` sky, lit tower windows, extracted `Nivel 09` cutaway floorplan, `SEMANA DE OBRA` HUD, floating room badges | `fresh_s07.jpg`: Night tower, extracted cutaway, `SEMANA 13` HUD, 4 crisp room badges | `s07-nivel09-cutaway.png`, `tablet-portrait-s07.png`, `mobile-s07.png`: Live 3D-projected room badges (`Salón 49 m²`, `Dormitorio 21 m²`, `Cocina abierta`, `Terraza 22 m²`) | **Very High** | Outstanding cross-device legibility on Desktop, Tablet Portrait, Tablet Landscape, and Mobile. |
+| **S08** | `17.8s` | `HECHOS PARA EL TRABAJO PESADO.` left, bold red diagonal slash, orange NIVEL wheel loader spanning the split over grey construction backdrop | `fresh_s08.jpg`: 3D orange wheel loader clearly visible across the red diagonal slash + steel-navy CTA | `s08-machinery-editorial.png`, `tablet-landscape-s08.png`: Crisp typography, red slash, grey structural backdrop | **Good / Split** | **P2:** Angular WebGL's opaque DOM split hides the 3D `WheelLoader` behind it (HyperFrames `fresh_s08.jpg` is much closer to `ref_s08.jpg`). At `1024×768`, the bottom-left inset caption is slightly clipped by the red slash. |
+| **S09** | `21.5s` | `FLOTA PROPIA. EQUIPOS PROPIOS.` top-left over 3/4 NIVEL truck hero on clean silver studio backdrop | `fresh_s09.jpg`: 3/4 NIVEL truck, steel-navy CTA, dark footer bar | `s09-fleet-outro.png`, `tablet-landscape-s09.png`: Clean stacked headline, `Volver arriba ↑` + `Pide presupuesto •` CTAs | **High** | **P2:** In HyperFrames `fresh_s09.jpg`, `EQUIPOS PROPIOS.` slightly overlaps the truck's top-left corner; at `1024×768` in Angular, grey body subtext overlaps the dark cargo box. |
 
 ---
 
-## 3. Honest Visual Deltas (Non-Blocking Polish Observations)
+## 2. Multi-Viewport Responsive Audit (Point 11)
 
-1. **S01 Hero Wordmark Spacing (`apps/web`):** In `s01-hero.png` (desktop) and `s01-hero-mobile.png` (mobile), the `V` in `VEL` slightly overlaps the right edge of the suspended dark `I`-cube, and the crane's horizontal red jib sits just above the desktop camera top edge (whereas `hf_s01.jpg` gives wider horizontal breathing room between `N`, `[I]`, and `VEL`, and `docs/frames/frame_003.jpg` shows the red boom angling across the upper-left).
-2. **S08 3D Loader Visibility (`apps/web`):** In `s08-machinery-editorial.png`, the opaque `#E8EDF2` / grey editorial DOM split masks the underlying 3D `WheelLoader` prefab, whereas `hf_s08_true.jpg` lets the 3D orange wheel loader punch through the diagonal red slash (much closer to `docs/frames/frame_036.jpg`).
-3. **S09 Headline Clearance (`hyperframes`):** In `hf_s09.jpg`, the red `EQUIPOS PROPIOS.` display line slightly intersects the upper-left edge of the 3D truck cargo box, whereas `s09-fleet-outro.png` (`apps/web`) stacks `EQUIPOS` / `PROPIOS.` on two lines cleanly to the left of the truck.
-4. **Procedural Stylization vs. Photoreal Reference:** By architectural design (zero external GLTF/HDRI network dependencies, `< 37` draw calls, `136 kB` lazy chunk), 3D assets (palm tree cones, truck cab, floorplan furniture) are stylized geometric procedurals rather than high-poly textured photo-assets. The choreography, silhouettes, lighting progression, and HUD integration faithfully reproduce the reference experience.
+| Viewport | Dimensions | Max Horizontal Overflow | Page Errors | Visual Framing & Readability Assessment |
+| :--- | :---: | :---: | :---: | :--- |
+| **Desktop** | `1920×1080` | `0 px` | `0` | Crisp 16:9 widescreen choreography across all 9 scenes; zero HUD collisions. |
+| **Tablet Landscape** | `1024×768` | `0 px` | `0` | S06 (`DÍA 376`) and S07 (`Nivel 09`) frame cleanly. Minor P2 clipping of S08 inset caption and S09 subtext overlap on truck. |
+| **Tablet Portrait** | `768×1024` | `0 px` | `0` | S02 spec band stacks cleanly; S07 cutaway & badges are very legible. Minor P2 low contrast on S01 `Planta` nav link over crane trolley. |
+| **Mobile** | `390×844` | `0 px` | `0` | Clean mobile nav (`NIVEL` + `Pide presupuesto •`), zero horizontal scroll, non-blank WebGL across S01–S09, legible S07 cutaway & HUD. |
+
+---
+
+## 3. Architectural Stylization Note
+
+By design, `packages/scene-engine` is a **100% procedural, zero-GLTF, zero-HDRI** Three.js engine (`136.42 kB` gzipped lazy chunk, peak `37` draw calls). Accordingly, 3D geometry (palm crowns, truck cab, floorplan partitions) is cleanly stylized rather than photorealistic, while faithfully reproducing the reference video's camera choreography, color system (`#DC2614`, `#121626`, `#E8EDF2`, `#F28C28`, `#0D1530`), telemetry HUDs, and spatial transitions.
