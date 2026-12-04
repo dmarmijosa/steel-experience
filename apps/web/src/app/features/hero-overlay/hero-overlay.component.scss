@@ -156,12 +156,21 @@
   }
 
   .hero-blurb {
-    top: calc(var(--nav-height) + var(--space-3));
+    top: calc(var(--nav-height) + 64px);
     left: var(--gutter-x);
     right: var(--gutter-x);
     max-width: none;
+    padding: 8px 12px;
+    background: rgba(237, 241, 245, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(18, 22, 38, 0.12);
+    border-left: 2px solid var(--color-signal-red);
+    border-radius: var(--radius-xs);
+    color: var(--color-steel-900);
     text-align: left;
     font-size: 0.8125rem;
+    line-height: 1.45;
   }
 
   .hero-wordmark {
