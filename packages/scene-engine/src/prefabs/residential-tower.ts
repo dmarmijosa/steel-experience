@@ -222,6 +222,10 @@ export function createResidentialTower(
       }
     },
     dispose(): void {
+      slabMesh.dispose();
+      coreMesh.dispose();
+      accentMesh.dispose();
+      winMesh.dispose();
       for (const g of geometries) {
         g.dispose();
       }

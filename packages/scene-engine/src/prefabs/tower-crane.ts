@@ -303,6 +303,9 @@ export function createTowerCrane(
     hookWorldPos,
     update,
     dispose(): void {
+      mastInstanced.dispose();
+      jibInstanced.dispose();
+      cableInstanced.dispose();
       for (const g of geometries) {
         g.dispose();
       }

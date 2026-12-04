@@ -213,6 +213,10 @@ export function createNivel09Floorplan(
       }
     },
     dispose(): void {
+      wallsMesh.dispose();
+      redFurniture.dispose();
+      darkFurniture.dispose();
+      planters.dispose();
       for (const g of geometries) {
         g.dispose();
       }

@@ -603,6 +603,7 @@ export class SteelSceneController implements SceneController {
     this.skyDome?.dispose();
     this.materials?.dispose();
 
+    this.keyLight?.shadow.map?.dispose();
     this.scene?.clear();
 
     if (this.renderer) {
