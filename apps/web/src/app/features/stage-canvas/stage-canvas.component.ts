@@ -211,9 +211,6 @@ export class StageCanvasComponent implements AfterViewInit {
   private resizeObserver: ResizeObserver | null = null;
   private rafId: number | null = null;
   private isDestroyed = false;
-  private dirty = true;
-  private lastRenderedTime = -1;
-  private lastIdleTimestamp = 0;
 
   readonly state = this.timeline.state;
   readonly useFallback = this.webgl.shouldUseFallback;
@@ -252,7 +249,7 @@ export class StageCanvasComponent implements AfterViewInit {
   constructor() {
     effect(() => {
       const snapshot = this.state();
-      this.dirty = true;
+      this.scheduleRender();
 
       if (this.useFallback() && this.videoReady()) {
         const video = this.fallbackVideoRef?.nativeElement;
@@ -262,6 +259,14 @@ export class StageCanvasComponent implements AfterViewInit {
             video.currentTime = target;
           }
         }
+      }
+    });
+
+    effect(() => {
+      const isReduced = this.reducedMotion.prefersReducedMotion();
+      if (isReduced && this.controller) {
+        this.controller.setPointerParallax(0, 0);
+        this.scheduleRender();
       }
     });
 
@@ -285,7 +290,7 @@ export class StageCanvasComponent implements AfterViewInit {
         if (this.controller) {
           const dpr = Math.min(window.devicePixelRatio || 1, this.webgl.maxDpr());
           this.controller.resize(width, height, dpr);
-          this.dirty = true;
+          this.scheduleRender();
         }
       });
       this.resizeObserver.observe(host);
@@ -313,6 +318,7 @@ export class StageCanvasComponent implements AfterViewInit {
 
     const onContextLost = (event: Event): void => {
       event.preventDefault();
+      this.cleanup();
       this.webgl.markContextLost();
     };
     canvas.addEventListener('webglcontextlost', onContextLost, false);
@@ -324,7 +330,7 @@ export class StageCanvasComponent implements AfterViewInit {
       const nx = (event.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
       const ny = -((event.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
       this.controller.setPointerParallax(nx, ny);
-      this.dirty = true;
+      this.scheduleRender();
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
@@ -365,44 +371,40 @@ export class StageCanvasComponent implements AfterViewInit {
       }
 
       this.controller = controller;
-      this.dirty = true;
-      this.startRenderLoop();
+      if (this.reducedMotion.prefersReducedMotion()) {
+        this.controller.setPointerParallax(0, 0);
+      }
+      this.scheduleRender();
     } catch {
       controller.dispose();
       this.webgl.markControllerUnavailable();
     }
   }
 
-  private startRenderLoop(): void {
-    const tick = (now: number): void => {
+  private scheduleRender(): void {
+    if (
+      this.isDestroyed ||
+      !this.controller ||
+      this.rafId !== null ||
+      typeof window === 'undefined'
+    ) {
+      return;
+    }
+
+    this.rafId = window.requestAnimationFrame(() => {
+      this.rafId = null;
       if (this.isDestroyed || !this.controller) {
         return;
       }
 
       const snapshot = this.state();
-      const timeChanged = Math.abs(snapshot.time - this.lastRenderedTime) > 0.0001;
-      const allowIdleTick =
-        !this.reducedMotion.prefersReducedMotion() &&
-        !document.hidden &&
-        (snapshot.activeScene === 'S01' || snapshot.activeScene === 'S09') &&
-        now - this.lastIdleTimestamp >= 66;
+      this.controller.seek(snapshot.time);
+      this.controller.render();
 
-      if (this.dirty || timeChanged || allowIdleTick) {
-        this.controller.seek(snapshot.time);
-        this.controller.render();
-        this.lastRenderedTime = snapshot.time;
-        this.lastIdleTimestamp = now;
-        this.dirty = false;
-
-        if (snapshot.activeScene === 'S07') {
-          this.timeline.setProjectedAnchors(this.controller.getProjectedAnchors());
-        }
+      if (snapshot.activeScene === 'S07') {
+        this.timeline.setProjectedAnchors(this.controller.getProjectedAnchors());
       }
-
-      this.rafId = window.requestAnimationFrame(tick);
-    };
-
-    this.rafId = window.requestAnimationFrame(tick);
+    });
   }
 
   private cleanup(): void {
