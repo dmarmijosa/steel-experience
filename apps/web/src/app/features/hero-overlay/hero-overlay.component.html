@@ -1,0 +1,42 @@
+@if (opacity() > 0.005) {
+  <section
+    class="hero-overlay"
+    aria-label="Portada NIVEL Grupo Constructor"
+    [style.opacity]="opacity()"
+  >
+    <p class="hero-blurb" [style.transform]="blurbTransform()">
+      Edificios de viviendas y obra civil entre Manilva y Nerja. Con grúas, camiones y planta de
+      hormigón propios.
+    </p>
+
+    <div class="hero-lockup" [style.transform]="lockupTransform()">
+      <h1 class="hero-wordmark" aria-label="NIVEL">
+        <span class="hero-letter hero-letter--left">N</span>
+        <span
+          class="hero-ibeam-slot"
+          [class.hero-ibeam-slot--fallback]="webgl.shouldUseFallback()"
+          aria-hidden="true"
+        >
+          @if (webgl.shouldUseFallback()) {
+            <span class="hero-ibeam-cube">
+              <span class="hero-ibeam-glyph">I</span>
+            </span>
+          }
+        </span>
+        <span class="hero-letter hero-letter--right">VEL</span>
+      </h1>
+      <p class="hero-subtitle micro-eyebrow">GRUPO CONSTRUCTOR</p>
+    </div>
+
+    <button
+      type="button"
+      class="scroll-cue micro-eyebrow"
+      [style.opacity]="cueOpacity()"
+      [style.transform]="cueTransform()"
+      (click)="onScrollCueClick()"
+    >
+      <span>DESLIZA PARA LEVANTAR LA I</span>
+      <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+    </button>
+  </section>
+}

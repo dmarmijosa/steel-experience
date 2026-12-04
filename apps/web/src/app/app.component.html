@@ -1,0 +1,31 @@
+<div
+  id="top"
+  class="steel-app"
+  [attr.data-scene]="state().activeScene"
+  [attr.data-frame]="state().frame"
+>
+  <a class="skip-link" href="#steel-main">Saltar al contenido</a>
+
+  <!-- Fixed Full-Viewport 3D WebGL / Fallback Stage (z-index: 0) -->
+  <steel-stage-canvas />
+
+  <!-- Persistent Adaptive Top Navigation (z-index: 30) -->
+  <steel-top-nav />
+
+  <!-- Scroll-Synchronized Editorial Scenes & Floating HUDs (z-index: 10..20) -->
+  <main id="steel-main" class="steel-main">
+    <steel-hero-overlay />
+    <steel-spec-band />
+    <steel-disciplines-kpi />
+    <steel-tower-telemetry />
+    <steel-floorplan-hud />
+    <steel-machinery-editorial />
+    <steel-fleet-outro />
+  </main>
+
+  <!-- Accessible Interactive Quote Modal (z-index: 50) -->
+  <steel-quote-modal />
+
+  <!-- Deterministic Vertical Scroll Runway driving Lenis + GSAP ScrollTrigger -->
+  <div #scrollRunway class="scroll-runway" aria-hidden="true"></div>
+</div>

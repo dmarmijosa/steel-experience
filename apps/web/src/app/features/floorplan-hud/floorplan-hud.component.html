@@ -1,0 +1,93 @@
+@if (sceneOpacity() > 0.005) {
+  <section
+    class="floorplan-layer"
+    aria-label="Inspección Nivel 09 — Planta extraíble"
+    [style.opacity]="sceneOpacity()"
+  >
+    <!-- Pre-extraction Right HUD -->
+    @if (preExtractOpacity() > 0.01) {
+      <aside
+        class="pre-extract-hud"
+        [style.opacity]="preExtractOpacity()"
+        [style.transform]="preExtractTransform()"
+      >
+        <p class="micro-eyebrow hud-eyebrow">NIVEL 09</p>
+        <h2 class="hud-title">Tres dormitorios y 128 m² mirando al mar.</h2>
+        <p class="hud-copy">
+          Distribución diáfana con terraza perimetral orientada al sur y acabados en madera técnica.
+        </p>
+        <button
+          type="button"
+          class="extract-cta"
+          (click)="onExtractClick()"
+        >
+          <span>Sacar la planta</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </aside>
+    }
+
+    <!-- Post-extraction 3D-Projected Room Badges (clamped within viewport safe area) -->
+    @if (badgesOpacity() > 0.01) {
+      <div class="room-badges" [style.opacity]="badgesOpacity()">
+        @if (hasProjectedAnchors()) {
+          @for (anchor of clampedProjectedAnchors(); track anchor.id) {
+            <div
+              class="room-badge"
+              [style.left.px]="anchor.x"
+              [style.top.px]="anchor.y"
+              [style.opacity]="anchor.opacity"
+            >
+              <span class="room-badge__dot" aria-hidden="true"></span>
+              <span>{{ anchor.label }}</span>
+            </div>
+          }
+        } @else {
+          @for (badge of fallbackBadges; track badge.id) {
+            <div
+              class="room-badge"
+              [style.left.%]="badge.leftPct"
+              [style.top.%]="badge.topPct"
+            >
+              <span class="room-badge__dot" aria-hidden="true"></span>
+              <span>{{ badge.label }}</span>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    <!-- Bottom-Left Frosted Cutaway Card -->
+    @if (cutawayCardOpacity() > 0.01) {
+      <aside
+        class="cutaway-card"
+        aria-label="Progreso interior Nivel 09"
+        [style.opacity]="cutawayCardOpacity()"
+        [style.transform]="cutawayCardTransform()"
+      >
+        <p class="micro-eyebrow card-eyebrow">NIVEL 09</p>
+        <h3 class="card-title">Del forjado a la llave</h3>
+
+        <div class="week-readout">
+          <span class="week-number tabular-nums">{{ floorplan().week }}</span>
+          <span class="week-label micro-eyebrow">SEMANA DE OBRA</span>
+        </div>
+
+        <ul class="phase-dots">
+          <li class="phase-dot" [class.phase-dot--active]="floorplan().suelosActive">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Suelos</span>
+          </li>
+          <li class="phase-dot" [class.phase-dot--active]="floorplan().tabiqueriaActive">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Tabiquería</span>
+          </li>
+          <li class="phase-dot" [class.phase-dot--active]="floorplan().mobiliarioActive">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Mobiliario</span>
+          </li>
+        </ul>
+      </aside>
+    }
+  </section>
+}

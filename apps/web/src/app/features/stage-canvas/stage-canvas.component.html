@@ -1,0 +1,51 @@
+<div
+  #stageHost
+  class="stage-host"
+  [attr.data-scene]="state().activeScene"
+  [attr.data-fallback]="useFallback()"
+  aria-hidden="true"
+>
+  @if (!useFallback()) {
+    <canvas #webglCanvas class="stage-canvas"></canvas>
+  } @else {
+    <div class="stage-fallback" [style.background]="fallbackSkyGradient()">
+      @if (!videoFailed()) {
+        <video
+          #fallbackVideo
+          class="fallback-video"
+          src="media/steel-experience-fallback.mp4"
+          poster="media/steel-experience-poster.jpg"
+          muted
+          playsinline
+          preload="metadata"
+          (loadedmetadata)="onVideoReady()"
+          (error)="onVideoError()"
+        ></video>
+      }
+
+      <div class="fallback-grid" [class.fallback-grid--night]="isNight()"></div>
+
+      @if (state().activeScene === 'S04') {
+        <div class="fallback-portal">
+          <div class="portal-frame"></div>
+          <div class="portal-slit"></div>
+        </div>
+      }
+
+      @if (state().activeScene === 'S05' || state().activeScene === 'S06' || state().activeScene === 'S07') {
+        <div class="fallback-tower-wrap" [class.fallback-tower-wrap--night]="isNight()">
+          <div class="fallback-tower">
+            @for (floor of towerFloors; track floor) {
+              <div
+                class="fallback-floor"
+                [class.fallback-floor--visible]="floor <= visibleFloors()"
+                [class.fallback-floor--highlight]="floor === 9 && state().activeScene === 'S07'"
+                [class.fallback-floor--extracted]="floor === 9 && state().telemetry.floorplan.extracted > 0.25"
+              ></div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

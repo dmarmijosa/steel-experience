@@ -1,0 +1,136 @@
+@if (isVisible()) {
+  <section
+    class="machinery-section"
+    [class.machinery-section--fallback]="webgl.shouldUseFallback()"
+    aria-label="Maquinaria pesada NIVEL — Hechos para el trabajo pesado"
+    [style.opacity]="sectionOpacity()"
+    [style.transform]="sectionTransform()"
+  >
+    <!-- Diagonal signal-red wipe band framing the editorial split -->
+    <div
+      class="red-wipe-band"
+      [style.transform]="redWipeTransform()"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Editorial Split Content -->
+    <div class="editorial-spread" [style.opacity]="spreadOpacity()">
+      <!-- Left Typography + Coastal Inset -->
+      <div class="spread-left">
+        <div class="headline-block">
+          <p class="micro-eyebrow eyebrow-dark">HECHOS PARA EL</p>
+          <h2 class="heavy-headline">
+            <span class="heavy-headline__red">TRABAJO</span>
+            <span class="heavy-headline__steel">PESADO.</span>
+          </h2>
+          <p class="spread-copy">
+            Palas cargadoras, excavadoras de cadenas, grúas torre y camiones bañera propios para
+            responder sin intermediarios en cada fase de la obra.
+          </p>
+        </div>
+
+        <!-- Bottom-left architectural caption badge (always clear of the red diagonal slash) -->
+        <figure class="coastal-inset" aria-hidden="true">
+          <p class="micro-eyebrow inset-code">PALA CARGADORA NIVEL · 24T</p>
+          <figcaption class="inset-caption">
+            Maquinaria de movimiento de tierras y excavación propia · Costa del Sol
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Right Window: translucent architectural CAD grid over live 3D WheelLoader (or opaque fallback SVG) -->
+      <div class="spread-right" aria-hidden="true">
+        @if (!webgl.shouldUseFallback()) {
+          <svg
+            class="cad-grid-overlay"
+            viewBox="0 0 920 1080"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g opacity="0.22" stroke="#121626" stroke-width="1.5">
+              <line x1="120" y1="0" x2="120" y2="1080" />
+              <line x1="340" y1="0" x2="340" y2="1080" />
+              <line x1="560" y1="0" x2="560" y2="1080" />
+              <line x1="780" y1="0" x2="780" y2="1080" />
+              <line x1="0" y1="240" x2="920" y2="240" />
+              <line x1="0" y1="480" x2="920" y2="480" />
+              <line x1="0" y1="720" x2="920" y2="720" />
+              <line x1="0" y1="920" x2="920" y2="920" />
+            </g>
+          </svg>
+        } @else {
+          <svg
+            class="monochrome-site"
+            viewBox="0 0 640 720"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="monoSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCE3EC" />
+                <stop offset="65%" stop-color="#C0CBD8" />
+                <stop offset="100%" stop-color="#8A96A8" />
+              </linearGradient>
+            </defs>
+            <rect width="640" height="720" fill="url(#monoSky)" />
+
+            <!-- Multi-story reinforced concrete frame under construction -->
+            <g fill="#424D5E" opacity="0.9">
+              <rect x="110" y="90" width="440" height="18" />
+              <rect x="110" y="190" width="440" height="18" />
+              <rect x="110" y="290" width="440" height="18" />
+              <rect x="110" y="390" width="440" height="18" />
+              <rect x="110" y="490" width="440" height="22" />
+            </g>
+            <g fill="#2B3444">
+              <rect x="128" y="90" width="22" height="440" />
+              <rect x="268" y="90" width="22" height="440" />
+              <rect x="408" y="90" width="22" height="440" />
+              <rect x="520" y="90" width="22" height="440" />
+            </g>
+            <g stroke="#1E2438" stroke-width="2" opacity="0.35">
+              <line x1="190" y1="108" x2="190" y2="490" />
+              <line x1="230" y1="108" x2="230" y2="490" />
+              <line x1="330" y1="108" x2="330" y2="490" />
+              <line x1="370" y1="108" x2="370" y2="490" />
+              <line x1="468" y1="108" x2="468" y2="490" />
+            </g>
+
+            <!-- Ground & tracked excavator silhouette -->
+            <rect x="0" y="510" width="640" height="210" fill="#5F6B7C" />
+            <g fill="#1A202E">
+              <rect x="330" y="555" width="150" height="32" rx="14" />
+              <rect x="355" y="505" width="95" height="50" rx="4" />
+              <rect x="366" y="516" width="36" height="26" fill="#9AA7B8" />
+              <path d="M355 524 L274 446 L230 520 L256 544 L288 486 L355 544 Z" />
+              <path d="M230 520 L196 544 L224 566 L252 544 Z" />
+            </g>
+          </svg>
+
+          <!-- Crisp NIVEL Wheel Loader fallback illustration overlapping the red diagonal -->
+          <svg
+            class="loader-fallback"
+            viewBox="0 0 420 240"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M180 94 H348 L368 148 H172 Z" fill="#F06418" stroke="#121626" stroke-width="4" />
+            <rect x="216" y="54" width="84" height="52" rx="4" fill="#1E2438" stroke="#121626" stroke-width="4" />
+            <rect x="228" y="64" width="58" height="32" fill="#8D99AE" />
+            <text x="274" y="132" fill="#121626" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18">NIVEL</text>
+            <path d="M190 120 L102 150 L94 134 L184 102 Z" fill="#F06418" stroke="#121626" stroke-width="4" />
+            <path d="M104 128 L34 148 L48 198 H118 L112 162 Z" fill="#121626" />
+            <circle cx="192" cy="176" r="42" fill="#121626" />
+            <circle cx="192" cy="176" r="19" fill="#F06418" />
+            <circle cx="192" cy="176" r="7" fill="#121626" />
+            <circle cx="322" cy="176" r="42" fill="#121626" />
+            <circle cx="322" cy="176" r="19" fill="#F06418" />
+            <circle cx="322" cy="176" r="7" fill="#121626" />
+          </svg>
+        }
+      </div>
+    </div>
+  </section>
+}

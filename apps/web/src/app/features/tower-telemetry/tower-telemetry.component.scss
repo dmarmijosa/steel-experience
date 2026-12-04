@@ -1,0 +1,202 @@
+.tower-hud-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+  color: var(--color-steel-900);
+  transition: color var(--duration-base) var(--ease-snap);
+}
+
+.tower-hud-layer--dark {
+  color: var(--color-white);
+
+  .editorial-body,
+  .milestone-day {
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .milestone-row {
+    border-color: var(--border-hairline-dark);
+  }
+
+  .milestone-check {
+    border-color: rgba(255, 255, 255, 0.38);
+  }
+
+  .progress-track {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.editorial-left {
+  position: absolute;
+  left: var(--gutter-x);
+  top: calc(var(--nav-height) + var(--space-6));
+  max-width: var(--hud-left-max);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  will-change: transform, opacity;
+}
+
+.editorial-eyebrow {
+  color: var(--color-signal-red);
+}
+
+.editorial-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-lg);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.editorial-body {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-steel-600);
+  transition: color var(--duration-base) ease;
+}
+
+.telemetry-right {
+  position: absolute;
+  right: var(--gutter-x);
+  top: calc(var(--nav-height) + var(--space-6));
+  width: 100%;
+  max-width: var(--hud-right-max);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  will-change: transform, opacity;
+}
+
+.day-counter {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.day-label {
+  opacity: 0.72;
+}
+
+.day-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-kpi);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.milestone-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.milestone-row {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 0;
+  border-top: 1px solid var(--border-hairline-light);
+  font-size: 0.8125rem;
+  opacity: 0.65;
+  transition:
+    opacity var(--duration-fast) var(--ease-snap),
+    border-color var(--duration-base) ease;
+}
+
+.milestone-row--done {
+  opacity: 1;
+}
+
+.milestone-check {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(18, 22, 38, 0.35);
+  border-radius: 1px;
+  display: grid;
+  place-items: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-snap),
+    border-color var(--duration-fast) var(--ease-snap);
+
+  svg {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.milestone-row--done .milestone-check {
+  background: var(--color-status-complete);
+  border-color: var(--color-status-complete);
+}
+
+.milestone-label {
+  font-weight: 500;
+}
+
+.milestone-day {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-steel-600);
+}
+
+.progress-track {
+  height: 2px;
+  width: 100%;
+  background: rgba(18, 22, 38, 0.14);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-signal-red);
+  transition: width 80ms linear;
+}
+
+@media (max-width: 767px) {
+  .editorial-left {
+    top: calc(var(--nav-height) + var(--space-2));
+    left: var(--gutter-x);
+    right: var(--gutter-x);
+    max-width: none;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-hud-light);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .tower-hud-layer--dark .editorial-left {
+    background: var(--surface-hud-dark);
+  }
+
+  .editorial-body {
+    display: none;
+  }
+
+  .telemetry-right {
+    top: auto;
+    bottom: var(--space-3);
+    left: var(--gutter-x);
+    right: var(--gutter-x);
+    max-width: none;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-hud-light);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .tower-hud-layer--dark .telemetry-right {
+    background: var(--surface-hud-dark);
+  }
+
+  .day-counter {
+    justify-content: space-between;
+  }
+}
