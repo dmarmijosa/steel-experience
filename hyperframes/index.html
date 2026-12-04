@@ -202,27 +202,12 @@
       window.__timelines['main'] = tl;
     </script>
 
-    <!-- Deterministic 3D Stage Bridge (hf-seek + __hf.buildReady['steel-3d']) -->
+    <!-- Deterministic 3D Stage Bridge (window.__steelHyperframes + hf-seek + __hf.buildReady['steel-3d']) -->
     <script type="module">
       window.__hf = window.__hf || {};
       window.__hf.buildReady = window.__hf.buildReady || {};
 
       const canvas = document.getElementById('steel-stage-canvas');
-      let controller = null;
-      let lastSeekTime = 0;
-
-      function applySeek(time) {
-        lastSeekTime = Number.isFinite(time) ? time : 0;
-        if (controller) {
-          controller.seek(lastSeekTime);
-          controller.render();
-        }
-      }
-
-      window.addEventListener('hf-seek', (event) => {
-        const t = event && event.detail ? event.detail.time : 0;
-        applySeek(t);
-      });
 
       const readyPromise = (async () => {
         try {
@@ -234,21 +219,26 @@
             quality: 'high',
             antialias: true,
             preserveDrawingBuffer: true,
+            readyKey: 'steel-3d-adapter',
           };
 
-          if (typeof mod.mountHyperFramesStage === 'function') {
-            controller = await mod.mountHyperFramesStage(canvas, opts);
+          if (window.__steelHyperframes && typeof window.__steelHyperframes.mount === 'function') {
+            await window.__steelHyperframes.mount(canvas, opts);
+          } else if (typeof mod.mountHyperframesStage === 'function') {
+            await mod.mountHyperframesStage(canvas, opts);
           } else if (typeof mod.SteelSceneController === 'function') {
-            controller = new mod.SteelSceneController();
+            const controller = new mod.SteelSceneController();
             await controller.initialize(canvas, opts);
-          }
-
-          if (controller) {
-            window.__steelStageController = controller;
-            applySeek(lastSeekTime);
+            window.addEventListener('hf-seek', (event) => {
+              const t = event && event.detail ? event.detail.time : 0;
+              controller.seek(t);
+              controller.render();
+            });
+            controller.seek(0);
+            controller.render();
           }
         } catch (err) {
-          console.warn('[steel-3d] fallback mode active:', err);
+          console.warn('[steel-3d] WebGL fallback active:', err);
         }
       })();
 
