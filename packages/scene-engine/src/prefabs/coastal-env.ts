@@ -177,6 +177,11 @@ export function createCoastalEnv(
       materials.cityMassing.opacity = 0.78 - state.nightWeight * 0.34;
     },
     dispose(): void {
+      palmTrunks.dispose();
+      palmCrowns.dispose();
+      lampPoles.dispose();
+      lampBulbs.dispose();
+      cityBlocks.dispose();
       for (const g of geometries) {
         g.dispose();
       }

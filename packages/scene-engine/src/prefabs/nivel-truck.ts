@@ -194,38 +194,32 @@ export function createNivelTruck(materials: MaterialLibrary): NivelTruckPrefab {
   portalGroup.add(whiteSlit);
 
   // --- 5. Hinged 180° Rear Doors (-X end) ---
+  // Single-material box + exterior textured decal plane per door (4 draw calls vs 12)
   const doorW = boxW / 2;
   const doorGeo = track(new THREE.BoxGeometry(0.08, boxH, doorW));
+  const doorDecalGeo = track(new THREE.PlaneGeometry(doorW, boxH));
   const rearEndX = boxCenterX - boxLen / 2;
 
-  // Left door hinge at (-X, +Z edge) when looking at rear from -X
+  // Left door hinge at (-X, -Z edge)
   const leftDoorPivot = new THREE.Group();
   leftDoorPivot.position.set(rearEndX, boxCenterY, -boxW / 2);
-  const leftDoorMesh = new THREE.Mesh(doorGeo, [
-    materials.truckBody,
-    materials.truckRearLeft, // -X face (exterior rear view)
-    materials.truckBody,
-    materials.truckBody,
-    materials.truckBody,
-    materials.truckBody,
-  ]);
+  const leftDoorMesh = new THREE.Mesh(doorGeo, materials.truckBody);
   leftDoorMesh.position.set(0, 0, doorW / 2);
-  leftDoorPivot.add(leftDoorMesh);
+  const leftDoorDecal = new THREE.Mesh(doorDecalGeo, materials.truckRearLeft);
+  leftDoorDecal.position.set(-0.044, 0, doorW / 2);
+  leftDoorDecal.rotation.y = -Math.PI / 2;
+  leftDoorPivot.add(leftDoorMesh, leftDoorDecal);
   group.add(leftDoorPivot);
 
-  // Right door hinge at (-X, -Z edge)
+  // Right door hinge at (-X, +Z edge)
   const rightDoorPivot = new THREE.Group();
   rightDoorPivot.position.set(rearEndX, boxCenterY, boxW / 2);
-  const rightDoorMesh = new THREE.Mesh(doorGeo, [
-    materials.truckBody,
-    materials.truckRearRight, // -X face (exterior rear view)
-    materials.truckBody,
-    materials.truckBody,
-    materials.truckBody,
-    materials.truckBody,
-  ]);
+  const rightDoorMesh = new THREE.Mesh(doorGeo, materials.truckBody);
   rightDoorMesh.position.set(0, 0, -doorW / 2);
-  rightDoorPivot.add(rightDoorMesh);
+  const rightDoorDecal = new THREE.Mesh(doorDecalGeo, materials.truckRearRight);
+  rightDoorDecal.position.set(-0.044, 0, -doorW / 2);
+  rightDoorDecal.rotation.y = -Math.PI / 2;
+  rightDoorPivot.add(rightDoorMesh, rightDoorDecal);
   group.add(rightDoorPivot);
 
   return {
@@ -248,6 +242,9 @@ export function createNivelTruck(materials: MaterialLibrary): NivelTruckPrefab {
       whiteSlit.scale.set(0.5 + glow * 1.4, 0.8 + glow * 0.2, 1);
     },
     dispose(): void {
+      tires.dispose();
+      rims.dispose();
+      strips.dispose();
       for (const g of geometries) {
         g.dispose();
       }

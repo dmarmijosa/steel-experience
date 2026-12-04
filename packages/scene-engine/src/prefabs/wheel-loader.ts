@@ -147,6 +147,8 @@ export function createWheelLoader(materials: MaterialLibrary): WheelLoaderPrefab
       armPivot.rotation.z = THREE.MathUtils.clamp(state.bucketLift, 0, 1) * 0.42;
     },
     dispose(): void {
+      tires.dispose();
+      rims.dispose();
       for (const g of geometries) {
         g.dispose();
       }

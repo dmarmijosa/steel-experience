@@ -71,6 +71,8 @@ export function createIBeamModule(materials: MaterialLibrary): IBeamModulePrefab
       materials.forgeOrangeEmissive.emissiveIntensity = emissiveIntensity;
     },
     dispose(): void {
+      steelMesh.dispose();
+      glyphMesh.dispose();
       unitBox.dispose();
     },
   };
