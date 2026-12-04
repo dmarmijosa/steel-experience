@@ -1,0 +1,147 @@
+@if (nav.quoteModalOpen()) {
+  <div
+    class="modal-backdrop"
+    (click)="onBackdropClick($event)"
+    role="presentation"
+  >
+    <div
+      #dialogEl
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quote-modal-title"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="micro-eyebrow modal-eyebrow">NIVEL · GRUPO CONSTRUCTOR</p>
+          <h2 id="quote-modal-title" class="modal-title">Pide presupuesto</h2>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          (click)="close()"
+          aria-label="Cerrar diálogo de presupuesto"
+        >
+          ✕
+        </button>
+      </div>
+
+      @if (submitted()) {
+        <div class="modal-success" role="status" aria-live="polite">
+          <div class="success-badge" aria-hidden="true">✓</div>
+          <h3>Solicitud registrada</h3>
+          <p>
+            Nuestro equipo técnico en la Costa del Sol revisará los detalles de tu obra y se
+            pondrá en contacto en menos de 24 horas laborables.
+          </p>
+          <p class="success-ref tabular-nums">REF: NVL-{{ referenceCode() }}</p>
+          <button type="button" class="btn-primary" (click)="close()">
+            Volver a la experiencia
+          </button>
+        </div>
+      } @else {
+        <form class="modal-form" (submit)="onSubmit($event)" novalidate>
+          <div class="field-grid">
+            <label class="field">
+              <span class="field-label">Nombre y apellidos *</span>
+              <input
+                #firstInput
+                type="text"
+                name="name"
+                [value]="form().name"
+                (input)="updateField('name', $event)"
+                placeholder="Ej. Carlos Mendoza"
+                autocomplete="name"
+                required
+                [attr.aria-invalid]="errors().name ? 'true' : null"
+              />
+              @if (errors().name) {
+                <span class="field-error" role="alert">{{ errors().name }}</span>
+              }
+            </label>
+
+            <label class="field">
+              <span class="field-label">Empresa / Promotora</span>
+              <input
+                type="text"
+                name="company"
+                [value]="form().company"
+                (input)="updateField('company', $event)"
+                placeholder="Promociones Costa S.L."
+                autocomplete="organization"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Correo electrónico *</span>
+              <input
+                type="email"
+                name="email"
+                [value]="form().email"
+                (input)="updateField('email', $event)"
+                placeholder="nombre@empresa.es"
+                autocomplete="email"
+                required
+                [attr.aria-invalid]="errors().email ? 'true' : null"
+              />
+              @if (errors().email) {
+                <span class="field-error" role="alert">{{ errors().email }}</span>
+              }
+            </label>
+
+            <label class="field">
+              <span class="field-label">Teléfono</span>
+              <input
+                type="tel"
+                name="phone"
+                [value]="form().phone"
+                (input)="updateField('phone', $event)"
+                placeholder="+34 600 000 000"
+                autocomplete="tel"
+              />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Disciplina principal</span>
+            <select
+              name="scope"
+              [value]="form().scope"
+              (change)="updateField('scope', $event)"
+            >
+              <option value="acero">Estructuras de acero (S355)</option>
+              <option value="hormigon">Hormigón armado y cimentación</option>
+              <option value="obra-civil">Obra civil e infraestructuras</option>
+              <option value="llave-en-mano">Edificio residencial llave en mano</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Detalles del proyecto (ubicación, plazos, m²) *</span>
+            <textarea
+              name="message"
+              rows="3"
+              [value]="form().message"
+              (input)="updateField('message', $event)"
+              placeholder="Describe brevemente el solar, superficie estimada o fase de obra..."
+              required
+              [attr.aria-invalid]="errors().message ? 'true' : null"
+            ></textarea>
+            @if (errors().message) {
+              <span class="field-error" role="alert">{{ errors().message }}</span>
+            }
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-ghost" (click)="close()">Cancelar</button>
+            <button type="submit" class="btn-primary">
+              Enviar solicitud
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+}

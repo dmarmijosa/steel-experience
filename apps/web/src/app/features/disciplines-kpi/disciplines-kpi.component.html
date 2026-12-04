@@ -1,0 +1,99 @@
+@if (isVisible()) {
+  <section
+    class="disciplines-band"
+    aria-label="Tres oficios e indicadores de obra"
+    [style.opacity]="bandOpacity()"
+    [style.transform]="bandTransform()"
+  >
+    <div class="band-stage">
+      <!-- Sub-beat S03a: Tres oficios -->
+      <div
+        class="sub-beat sub-beat--disciplines"
+        [class.sub-beat--inactive]="disciplinesOpacity() < 0.05"
+        [style.opacity]="disciplinesOpacity()"
+        [style.transform]="disciplinesTransform()"
+        [attr.aria-hidden]="disciplinesOpacity() < 0.05"
+      >
+        <div class="disciplines-header">
+          <p class="micro-eyebrow eyebrow-muted">CAPACIDAD INTEGRAL</p>
+          <h2 class="disciplines-title">Tres oficios. Un solo equipo.</h2>
+        </div>
+
+        <div class="discipline-cards">
+          <article class="d-card d-card--concrete">
+            <span class="d-card__index micro-eyebrow">01</span>
+            <h3 class="d-card__title">Hormigón</h3>
+            <p class="d-card__desc">
+              Cimentaciones profundas, losas postensadas y planta dosificadora propia.
+            </p>
+          </article>
+
+          <article class="d-card d-card--steel">
+            <span class="d-card__index micro-eyebrow">02</span>
+            <h3 class="d-card__title">Acero</h3>
+            <p class="d-card__desc">
+              Fabricación y montaje de estructuras metálicas S355 de gran luz y precisión.
+            </p>
+          </article>
+
+          <article class="d-card d-card--civil">
+            <span class="d-card__index micro-eyebrow">03</span>
+            <h3 class="d-card__title">Obra civil</h3>
+            <p class="d-card__desc">
+              Urbanización costera, contenciones y viales con flota y maquinaria propias.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Sub-beat S03b: KPIs -->
+      <div
+        class="sub-beat sub-beat--kpis"
+        [class.sub-beat--inactive]="kpiOpacity() < 0.05"
+        [style.opacity]="kpiOpacity()"
+        [style.transform]="kpiTransform()"
+        [attr.aria-hidden]="kpiOpacity() < 0.05"
+      >
+        <div class="kpi-row">
+          <div class="kpi-item">
+            <span class="kpi-value tabular-nums">{{ kpis().cranes }}</span>
+            <span class="kpi-label">grúas torre en obra</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-value tabular-nums">{{ kpis().homes }}</span>
+            <span class="kpi-label">viviendas en curso</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-value kpi-value--zero tabular-nums">{{ kpis().incidents }}</span>
+            <span class="kpi-label">accidentes con baja</span>
+          </div>
+        </div>
+
+        <div class="kpi-callout">
+          <h2 class="kpi-headline">
+            ¿Tienes algo <span class="accent">pesado</span> que levantar?
+          </h2>
+          <button type="button" class="kpi-cta" (click)="nav.openQuoteModal()">
+            Habla con ingeniería <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track" [class.marquee-track--static]="reducedMotion.prefersReducedMotion()">
+        <span>ESTRUCTURAS DE ACERO</span>
+        <span class="marquee-sep">I</span>
+        <span class="marquee-outline">HORMIGÓN</span>
+        <span class="marquee-sep">I</span>
+        <span>OBRA CIVIL</span>
+        <span class="marquee-sep">I</span>
+        <span>ESTRUCTURAS DE ACERO</span>
+        <span class="marquee-sep">I</span>
+        <span class="marquee-outline">HORMIGÓN</span>
+        <span class="marquee-sep">I</span>
+        <span>OBRA CIVIL</span>
+      </div>
+    </div>
+  </section>
+}

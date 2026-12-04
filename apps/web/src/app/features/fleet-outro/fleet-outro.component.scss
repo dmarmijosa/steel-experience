@@ -1,0 +1,185 @@
+.fleet-outro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-editorial);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--nav-height) + var(--space-3)) var(--gutter-x) 0;
+  color: var(--color-steel-900);
+  will-change: opacity;
+}
+
+.outro-top {
+  max-width: 440px;
+  will-change: transform;
+}
+
+.outro-eyebrow {
+  color: var(--color-steel-600);
+  margin-bottom: var(--space-1);
+}
+
+.outro-headline {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.75rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-3);
+}
+
+.outro-headline__steel {
+  color: var(--color-steel-900);
+}
+
+.outro-headline__red {
+  color: var(--color-signal-red);
+}
+
+.outro-copy {
+  max-width: 360px;
+  padding: 8px 12px;
+  background: rgba(237, 241, 245, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-left: 2px solid var(--color-signal-red);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  font-size: 0.875rem;
+  line-height: 1.48;
+  color: var(--color-steel-900);
+}
+
+.outro-truck-fallback {
+  align-self: flex-end;
+  width: min(56vw, 620px);
+  margin: auto 0;
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.outro-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 calc(var(--gutter-x) * -1);
+  padding: var(--space-3) var(--gutter-x) var(--space-4);
+  background: rgba(237, 241, 245, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-hairline-light);
+  pointer-events: auto;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-steel-600);
+}
+
+.footer-sep {
+  color: var(--color-signal-red);
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.outro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-nav);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.outro-btn--ghost {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border-hairline-light);
+  color: var(--color-steel-900);
+
+  &:hover {
+    background: var(--color-white);
+  }
+}
+
+.outro-btn--primary {
+  background: var(--color-steel-900);
+  border: none;
+  color: var(--color-white);
+
+  &:hover {
+    background: var(--color-signal-red);
+    transform: translateY(-1px);
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-white);
+  }
+}
+
+@media (max-width: 1279px) and (min-width: 768px) {
+  .outro-top {
+    max-width: 340px;
+  }
+
+  .outro-headline {
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    margin-bottom: var(--space-2);
+  }
+
+  .outro-copy {
+    max-width: 310px;
+    font-size: 0.8125rem;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .outro-top {
+    max-width: none;
+  }
+
+  .outro-copy {
+    max-width: none;
+    font-size: 0.8125rem;
+  }
+
+  .outro-truck-fallback {
+    width: 92vw;
+    align-self: center;
+  }
+
+  .outro-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .footer-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

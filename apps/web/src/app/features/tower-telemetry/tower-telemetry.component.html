@@ -1,0 +1,61 @@
+@if (leftOpacity() > 0.005 || rightOpacity() > 0.005) {
+  <section
+    class="tower-hud-layer"
+    [class.tower-hud-layer--dark]="isDark()"
+    aria-label="Seguimiento de obra Residencial Las Adelfas"
+  >
+    @if (leftOpacity() > 0.005) {
+      <aside
+        class="editorial-left"
+        [style.opacity]="leftOpacity()"
+        [style.transform]="leftTransform()"
+      >
+        <p class="micro-eyebrow editorial-eyebrow">RESIDENCIAL LAS ADELFAS, ESTEPONA</p>
+        <h2 class="editorial-heading">De un solar vacío a una torre de 15 plantas.</h2>
+        <p class="editorial-body">
+          Seiscientos cuarenta días, cuatro fases y el mismo equipo de principio a fin. Baja para
+          ver cómo sube, planta a planta.
+        </p>
+      </aside>
+    }
+
+    @if (rightOpacity() > 0.005) {
+      <aside
+        class="telemetry-right"
+        aria-label="Telemetría de construcción día 79 a 640"
+        [style.opacity]="rightOpacity()"
+        [style.transform]="rightTransform()"
+      >
+        <div class="day-counter">
+          <span class="micro-eyebrow day-label">DÍA</span>
+          <span class="day-value tabular-nums">{{ formattedDay() }}</span>
+        </div>
+
+        <ul class="milestone-list">
+          @for (milestone of milestones(); track milestone.id) {
+            <li class="milestone-row" [class.milestone-row--done]="milestone.completed">
+              <span class="milestone-check" aria-hidden="true">
+                @if (milestone.completed) {
+                  <svg viewBox="0 0 12 12" fill="none">
+                    <path
+                      d="M2.5 6.2L5 8.7L9.5 3.5"
+                      stroke="#FFFFFF"
+                      stroke-width="1.6"
+                      stroke-linecap="square"
+                    />
+                  </svg>
+                }
+              </span>
+              <span class="milestone-label">{{ milestone.label }}</span>
+              <span class="milestone-day tabular-nums">día {{ milestone.targetDay }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" [style.width.%]="dayProgressPct()"></div>
+        </div>
+      </aside>
+    }
+  </section>
+}

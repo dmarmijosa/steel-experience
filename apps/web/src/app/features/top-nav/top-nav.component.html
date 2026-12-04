@@ -1,0 +1,45 @@
+<header
+  class="top-nav"
+  [class.top-nav--dark]="state().navPolarity === 'dark'"
+  role="banner"
+>
+  <div class="top-nav__left">
+    <a
+      href="#top"
+      class="brand-mark"
+      [class.brand-mark--visible]="state().showMiniLogo"
+      (click)="onBrandClick($event)"
+      aria-label="NIVEL Grupo Constructor — Volver al inicio"
+    >
+      <span class="brand-mark__letter">N</span>
+      <span class="brand-mark__ibeam" aria-hidden="true">I</span>
+      <span class="brand-mark__letter">VEL</span>
+    </a>
+  </div>
+
+  <nav class="nav-links" aria-label="Navegación principal">
+    @for (item of nav.navItems; track item.id) {
+      <button
+        type="button"
+        class="nav-link"
+        [class.nav-link--active]="nav.activeNavId() === item.id"
+        [attr.aria-current]="nav.activeNavId() === item.id ? 'location' : null"
+        (click)="nav.navigateTo(item.id)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </nav>
+
+  <div class="top-nav__right">
+    <button
+      type="button"
+      class="nav-cta"
+      [class.nav-cta--steel]="state().ctaVariant === 'steel'"
+      (click)="nav.openQuoteModal()"
+    >
+      <span>Pide presupuesto</span>
+      <span class="nav-cta__dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
