@@ -1,0 +1,29 @@
+{
+  "name": "steel-experience",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PROJECT: STEEL EXPERIENCE — NIVEL Grupo Constructor 3D Scroll-Driven Web Experience & HyperFrames Video Pipeline",
+  "workspaces": [
+    "packages/motion-engine",
+    "packages/scene-engine",
+    "apps/web",
+    "tests"
+  ],
+  "scripts": {
+    "build": "npm run build:packages && npm run build:web",
+    "build:packages": "npm --workspace=@steel/motion-engine run build && npm --workspace=@steel/scene-engine run build",
+    "build:web": "npm --workspace=@steel/web run build",
+    "dev": "npm --workspace=@steel/web run start",
+    "test:unit": "npm --workspace=@steel/motion-engine run test",
+    "test:e2e": "npm --workspace=@steel/tests run test",
+    "typecheck": "npm --workspace=@steel/motion-engine run typecheck && npm --workspace=@steel/scene-engine run typecheck && npm --workspace=@steel/web run typecheck"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "~5.9.0"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "npm": ">=10.0.0"
+  }
+}
