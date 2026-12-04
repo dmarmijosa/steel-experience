@@ -1,0 +1,70 @@
+/* PROJECT: STEEL EXPERIENCE — Calibrated Design Tokens for HyperFrames (1920x1080 @ 30fps)
+ * Uses exclusively HyperFrames-bundled font families (Montserrat, Inter, JetBrains Mono)
+ * to guarantee deterministic offline/cloud rendering with zero font lint warnings.
+ */
+
+:root {
+  /* === Brand & Signal Accents === */
+  --color-signal-red: #DC2614;
+  --color-signal-red-hover: #B81E0E;
+  --color-signal-red-bright: #FF5240;
+  --color-forge-orange: #F06418;
+  --color-portal-cobalt: #18348C;
+  --color-portal-cyan: #38BDF8;
+
+  /* === Steel & Metallic Neutrals === */
+  --color-steel-950: #0C0F1A;
+  --color-steel-900: #121626;
+  --color-steel-800: #1E2438;
+  --color-steel-600: #4A5568;
+  --color-steel-400: #94A3B8;
+  --color-steel-200: #D8E0E8;
+  --color-steel-100: #EDF1F5;
+  --color-white: #FFFFFF;
+
+  /* === Atmospheric & Architectural Lighting Tokens === */
+  --color-sky-day: #EDF1F5;
+  --color-sky-dusk-horizon: #F0BC7A;
+  --color-sky-dusk-zenith: #5674B9;
+  --color-sky-night: #111E5A;
+  --color-interior-amber: #E6B84C;
+
+  /* === Surfaces & Glass HUDs === */
+  --surface-hud-dark: rgba(18, 22, 38, 0.90);
+  --surface-hud-light: rgba(237, 241, 245, 0.90);
+  --border-hairline-light: rgba(18, 22, 38, 0.16);
+  --border-hairline-dark: rgba(255, 255, 255, 0.20);
+  --border-blueprint-red: rgba(220, 38, 20, 0.90);
+
+  /* === Typography (HyperFrames Bundled Fonts) === */
+  --font-display: 'Montserrat', 'Inter', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+
+  /* === Spacing === */
+  --gutter-x: 96px;
+  --nav-height: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background-color: var(--color-steel-100);
+  color: var(--color-steel-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

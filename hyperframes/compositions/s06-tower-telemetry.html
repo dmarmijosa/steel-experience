@@ -1,0 +1,311 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      pointer-events: none;
+    }
+
+    .s06-left-clip {
+      position: absolute;
+      left: 96px;
+      top: 320px;
+      width: 390px;
+    }
+
+    .s06-left-card {
+      padding: 24px 28px;
+      background-color: rgba(237, 241, 245, 0.90);
+      border-left: 3px solid #DC2614;
+      color: #121626;
+    }
+
+    .s06-eyebrow {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B81E0E;
+      margin-bottom: 12px;
+    }
+
+    .s06-heading {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .s06-body {
+      font-size: 15px;
+      line-height: 1.52;
+      opacity: 0.92;
+    }
+
+    .s06-hud-clip {
+      position: absolute;
+      right: 96px;
+      top: 140px;
+      width: 340px;
+    }
+
+    .s06-hud-card {
+      padding: 26px 28px;
+      background-color: rgba(18, 22, 38, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      color: #FFFFFF;
+    }
+
+    .s06-day-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .s06-day-prefix {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #FF5240;
+    }
+
+    .s06-day-num {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s06-milestones {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .s06-ms-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+    }
+
+    .s06-ms-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .s06-ms-box {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .s06-ms-box.is-done {
+      background-color: #DC2614;
+      border-color: #DC2614;
+    }
+
+    .s06-ms-name {
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .s06-ms-day {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      color: #CBD5E1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s06-progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .s06-progress-fill {
+      width: 100%;
+      height: 100%;
+      background-color: #DC2614;
+      transform-origin: left center;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s06-tower-telemetry"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"eyebrow","type":"string","label":"Project Location","default":"RESIDENCIAL LAS ADELFAS, ESTEPONA"},
+      {"id":"heading","type":"string","label":"Tower Headline","default":"De un solar vacío a una torre de 15 plantas."},
+      {"id":"dayStart","type":"number","label":"Start Day","default":79,"min":1,"max":640},
+      {"id":"dayEnd","type":"number","label":"End Day","default":640,"min":1,"max":999}
+    ]'
+  >
+    <div id="s06-left-clip" class="clip s06-left-clip" data-start="0" data-duration="3.25">
+      <div id="s06-left-inner" class="s06-left-card">
+        <div id="s06-eyebrow-el" class="s06-eyebrow" data-var-text="eyebrow">RESIDENCIAL LAS ADELFAS, ESTEPONA</div>
+        <h2 class="s06-heading" data-var-text="heading">De un solar vacío a una torre de 15 plantas.</h2>
+        <p class="s06-body">
+          Seiscientos cuarenta días, cuatro fases y el mismo equipo de principio a fin. Baja para ver cómo sube, planta a planta.
+        </p>
+      </div>
+    </div>
+
+    <div id="s06-hud-clip" class="clip s06-hud-clip" data-start="0" data-duration="3.25">
+      <div id="s06-hud-inner" class="s06-hud-card">
+        <div class="s06-day-row">
+          <span class="s06-day-prefix">DÍA</span>
+          <span id="s06-day-val" class="s06-day-num">079</span>
+        </div>
+
+        <div class="s06-milestones">
+          <div class="s06-ms-row">
+            <div class="s06-ms-left">
+              <span id="s06-ms-1" class="s06-ms-box">✓</span>
+              <span class="s06-ms-name">Cimentación</span>
+            </div>
+            <span class="s06-ms-day">día 50</span>
+          </div>
+          <div class="s06-ms-row">
+            <div class="s06-ms-left">
+              <span id="s06-ms-2" class="s06-ms-box"></span>
+              <span class="s06-ms-name">Estructura</span>
+            </div>
+            <span class="s06-ms-day">día 560</span>
+          </div>
+          <div class="s06-ms-row">
+            <div class="s06-ms-left">
+              <span id="s06-ms-3" class="s06-ms-box"></span>
+              <span class="s06-ms-name">Cerramientos</span>
+            </div>
+            <span class="s06-ms-day">día 620</span>
+          </div>
+          <div class="s06-ms-row">
+            <div class="s06-ms-left">
+              <span id="s06-ms-4" class="s06-ms-box"></span>
+              <span class="s06-ms-name">Entrega de llaves</span>
+            </div>
+            <span class="s06-ms-day">día 640</span>
+          </div>
+        </div>
+
+        <div class="s06-progress-track">
+          <div id="s06-progress-fill" class="s06-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const vars = (window.__hyperframes && window.__hyperframes.getVariables)
+      ? window.__hyperframes.getVariables()
+      : {};
+    const dayStart = Number(vars.dayStart ?? 79);
+    const dayEnd = Number(vars.dayEnd ?? 640);
+
+    const dayEl = document.getElementById('s06-day-val');
+    const ms1 = document.getElementById('s06-ms-1');
+    const ms2 = document.getElementById('s06-ms-2');
+    const ms3 = document.getElementById('s06-ms-3');
+    const ms4 = document.getElementById('s06-ms-4');
+
+    function setBox(el, done) {
+      if (!el) return;
+      el.classList.toggle('is-done', done);
+      el.textContent = done ? '✓' : '';
+    }
+
+    const proxy = { day: dayStart };
+    const tl = gsap.timeline({ paused: true });
+
+    // Telemetry HUD entrance
+    tl.fromTo(
+      '#s06-hud-inner',
+      { opacity: 0, x: 36 },
+      { opacity: 1, x: 0, duration: 0.45, ease: 'power4.out' },
+      0.05
+    );
+
+    // Deterministic day counter 079 -> 640 + milestone checkmarks
+    tl.fromTo(
+      proxy,
+      { day: dayStart },
+      {
+        day: dayEnd,
+        duration: 2.9,
+        ease: 'none',
+        onUpdate: () => {
+          const d = Math.round(proxy.day);
+          if (dayEl) dayEl.textContent = String(d).padStart(3, '0');
+          setBox(ms1, d >= 50);
+          setBox(ms2, d >= 560);
+          setBox(ms3, d >= 620);
+          setBox(ms4, d >= 640);
+        },
+      },
+      0.1
+    );
+
+    // Red bottom progress bar scaleX
+    tl.fromTo(
+      '#s06-progress-fill',
+      { scaleX: dayStart / dayEnd },
+      { scaleX: 1, duration: 2.9, ease: 'none' },
+      0.1
+    );
+
+    // Polarity inversion of left editorial card during dusk -> midnight (2.0s - 2.8s)
+    tl.fromTo(
+      '#s06-left-inner',
+      { backgroundColor: 'rgba(237, 241, 245, 0.90)', color: '#121626' },
+      { backgroundColor: 'rgba(18, 22, 38, 0.90)', color: '#FFFFFF', duration: 0.8, ease: 'none' },
+      2.0
+    );
+    tl.fromTo(
+      '#s06-eyebrow-el',
+      { color: '#B81E0E' },
+      { color: '#FF5240', duration: 0.8, ease: 'none' },
+      2.0
+    );
+
+    // Smooth cross-fade out right before S07 Nivel 09 HUD
+    tl.fromTo(
+      '#s06-hud-inner',
+      { opacity: 1 },
+      { opacity: 0, duration: 0.22, ease: 'power2.in', immediateRender: false },
+      3.0
+    );
+    tl.fromTo(
+      '#s06-left-inner',
+      { opacity: 1 },
+      { opacity: 0, duration: 0.22, ease: 'power2.in', immediateRender: false },
+      3.0
+    );
+
+    window.__timelines['s06-tower-telemetry'] = tl;
+  </script>
+</template>

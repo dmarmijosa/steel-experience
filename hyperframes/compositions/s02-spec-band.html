@@ -1,0 +1,251 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      color: #FFFFFF;
+      pointer-events: none;
+    }
+
+    .s02-panel-clip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 520px;
+    }
+
+    .s02-panel {
+      position: absolute;
+      inset: 0;
+      background-color: #121626;
+      border-top: 2px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 96px 26px 96px;
+      overflow: hidden;
+    }
+
+    .s02-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .s02-badge {
+      display: inline-block;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #94A3B8;
+      margin-bottom: 14px;
+    }
+
+    .s02-headline {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 22px;
+    }
+
+    .s02-accent {
+      color: #FF5240;
+    }
+
+    .s02-ghost-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #D8E0E8;
+    }
+
+    .s02-ghost-link {
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .s02-cad-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s02-cad-header {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .s02-cad-sub {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+    }
+
+    .s02-right-copy {
+      font-size: 16px;
+      line-height: 1.55;
+      color: #D8E0E8;
+      margin-bottom: 22px;
+    }
+
+    .s02-underlined-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .s02-u-link {
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .s02-marquee-shell {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+    }
+
+    .s02-marquee-track {
+      display: flex;
+      gap: 48px;
+      white-space: nowrap;
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .s02-marquee-sep {
+      color: #FF5240;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s02-spec-band"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"cadCode","type":"string","label":"CAD Beam Code","default":"NIVEL 300"},
+      {"id":"cadSpec","type":"string","label":"CAD Specification","default":"300 × 150 mm, S355"},
+      {"id":"rightCopy","type":"string","label":"Right Column Copy","default":"Estructura, cerramientos y obra civil con grúas, camiones y planta de hormigón propios, de Manilva a Nerja."},
+      {"id":"marqueeText","type":"string","label":"Marquee Label","default":"ESTRUCTURAS DE ACERO"}
+    ]'
+  >
+    <div id="s02-panel-clip" class="clip s02-panel-clip" data-start="0" data-duration="2.25">
+      <div id="s02-panel-inner" class="s02-panel">
+        <div class="s02-grid">
+          <div id="s02-left-col">
+            <div class="s02-badge">NIVEL</div>
+            <h2 class="s02-headline">
+              Levantamos, montamos y construimos las <span class="s02-accent">estructuras</span> que sostienen la costa.
+            </h2>
+            <div class="s02-ghost-links">
+              <span class="s02-ghost-link">Ver obras</span>
+              <span class="s02-ghost-link">Contacto</span>
+            </div>
+          </div>
+
+          <div id="s02-cad-col" class="s02-cad-box">
+            <div class="s02-cad-header" data-var-text="cadCode">NIVEL 300</div>
+            <div class="s02-cad-sub tabular-nums" data-var-text="cadSpec">300 × 150 mm, S355</div>
+            <svg width="240" height="168" viewBox="0 0 240 168" fill="none" aria-label="I-Beam S355 CAD Profile">
+              <!-- Dashed Centerlines -->
+              <line x1="120" y1="8" x2="120" y2="160" stroke="rgba(255,255,255,0.32)" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="18" y1="84" x2="222" y2="84" stroke="rgba(255,255,255,0.32)" stroke-width="1" stroke-dasharray="4 4" />
+              <!-- Dimension Ticks Top -->
+              <line x1="60" y1="16" x2="180" y2="16" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="60" y1="11" x2="60" y2="21" stroke="rgba(255,255,255,0.55)" stroke-width="1" />
+              <line x1="180" y1="11" x2="180" y2="21" stroke="rgba(255,255,255,0.55)" stroke-width="1" />
+              <!-- Dimension Ticks Right -->
+              <line x1="202" y1="30" x2="202" y2="138" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+              <line x1="197" y1="30" x2="207" y2="30" stroke="rgba(255,255,255,0.55)" stroke-width="1" />
+              <line x1="197" y1="138" x2="207" y2="138" stroke="rgba(255,255,255,0.55)" stroke-width="1" />
+              <!-- Steel I-Beam Cross-Section Profile -->
+              <path
+                d="M60 30 H180 V46 H134 Q128 46 128 52 V116 Q128 122 134 122 H180 V138 H60 V122 H106 Q112 122 112 116 V52 Q112 46 106 46 H60 Z"
+                stroke="#DC2614"
+                stroke-width="2.2"
+                fill="rgba(220,38,20,0.12)"
+              />
+            </svg>
+          </div>
+
+          <div id="s02-right-col">
+            <p class="s02-right-copy" data-var-text="rightCopy">
+              Estructura, cerramientos y obra civil con grúas, camiones y planta de hormigón propios, de Manilva a Nerja.
+            </p>
+            <div class="s02-underlined-links">
+              <span class="s02-u-link">Maquinaria</span>
+              <span class="s02-u-link">Planta de hormigón</span>
+              <span class="s02-u-link">Trabaja con nosotros</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s02-marquee-shell" data-layout-allow-overflow>
+          <div id="s02-marquee-track" class="s02-marquee-track">
+            <span data-var-text="marqueeText">ESTRUCTURAS DE ACERO</span>
+            <span class="s02-marquee-sep">·</span>
+            <span data-var-text="marqueeText">ESTRUCTURAS DE ACERO</span>
+            <span class="s02-marquee-sep">·</span>
+            <span data-var-text="marqueeText">ESTRUCTURAS DE ACERO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Heavy steel band rise (0.00s - 0.55s)
+    tl.fromTo(
+      '#s02-panel-inner',
+      { y: 520, opacity: 0.9 },
+      { y: 0, opacity: 1, duration: 0.55, ease: 'power4.out' },
+      0
+    );
+
+    // Staggered column reveal
+    tl.fromTo(
+      '#s02-cad-col',
+      { opacity: 0, scale: 0.94 },
+      { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' },
+      0.22
+    );
+
+    // Deterministic continuous marquee scrub across full scene
+    tl.fromTo(
+      '#s02-marquee-track',
+      { x: 0 },
+      { x: -560, duration: 2.2, ease: 'none' },
+      0
+    );
+
+    window.__timelines['s02-spec-band'] = tl;
+  </script>
+</template>

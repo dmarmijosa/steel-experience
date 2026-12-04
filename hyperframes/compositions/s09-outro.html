@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      color: #121626;
+      pointer-events: none;
+    }
+
+    .s09-headline-clip {
+      position: absolute;
+      left: 96px;
+      top: 136px;
+      width: 920px;
+    }
+
+    .s09-line {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+    }
+
+    .s09-line-dark {
+      color: #121626;
+    }
+
+    .s09-line-red {
+      color: #DC2614;
+    }
+
+    .s09-footer-clip {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 64px;
+    }
+
+    .s09-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 26px;
+      background-color: rgba(18, 22, 38, 0.90);
+      border-left: 4px solid #DC2614;
+      color: #FFFFFF;
+    }
+
+    .s09-footer-brand {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .s09-footer-meta {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: #D8E0E8;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s09-outro"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"line1","type":"string","label":"Outro Line 1","default":"FLOTA PROPIA."},
+      {"id":"line2","type":"string","label":"Outro Line 2","default":"EQUIPOS PROPIOS."},
+      {"id":"footerBrand","type":"string","label":"Footer Brand","default":"NIVEL · GRUPO CONSTRUCTOR"},
+      {"id":"footerMeta","type":"string","label":"Footer Region","default":"MANILVA — NERJA · ESTRUCTURAS S355"}
+    ]'
+  >
+    <div id="s09-headline-clip" class="clip s09-headline-clip" data-start="0" data-duration="4">
+      <div id="s09-headline-inner">
+        <div class="s09-line s09-line-dark" data-var-text="line1">FLOTA PROPIA.</div>
+        <div class="s09-line s09-line-red" data-var-text="line2">EQUIPOS PROPIOS.</div>
+      </div>
+    </div>
+
+    <div id="s09-footer-clip" class="clip s09-footer-clip" data-start="0" data-duration="4">
+      <div id="s09-footer-inner" class="s09-footer">
+        <span class="s09-footer-brand" data-var-text="footerBrand">NIVEL · GRUPO CONSTRUCTOR</span>
+        <span class="s09-footer-meta" data-var-text="footerMeta">MANILVA — NERJA · ESTRUCTURAS S355</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Clean editorial lockup settle after 1-frame beat cut
+    tl.fromTo(
+      '#s09-headline-inner',
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.55, ease: 'power4.out' },
+      0.04
+    );
+
+    tl.fromTo(
+      '#s09-footer-inner',
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' },
+      0.22
+    );
+
+    // Subtle monumental drift across hold
+    tl.fromTo(
+      '#s09-headline-inner',
+      { x: 0 },
+      { x: 10, duration: 3.3, ease: 'none' },
+      0.6
+    );
+
+    window.__timelines['s09-outro'] = tl;
+  </script>
+</template>
