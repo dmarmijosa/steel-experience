@@ -1,0 +1,286 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      color: #FFFFFF;
+      pointer-events: none;
+    }
+
+    .s07-pre-clip {
+      position: absolute;
+      right: 96px;
+      top: 220px;
+      width: 340px;
+    }
+
+    .s07-pre-card {
+      padding: 26px 28px;
+      background-color: rgba(18, 22, 38, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+    }
+
+    .s07-eyebrow {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #FF5240;
+      margin-bottom: 10px;
+    }
+
+    .s07-pre-title {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .s07-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 9999px;
+      background-color: #DC2614;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .s07-week-clip {
+      position: absolute;
+      left: 96px;
+      bottom: 86px;
+      width: 310px;
+    }
+
+    .s07-week-card {
+      padding: 22px 24px;
+      background-color: rgba(18, 22, 38, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+    }
+
+    .s07-week-sub {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .s07-week-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .s07-week-num {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s07-week-label {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #CBD5E1;
+    }
+
+    .s07-phases {
+      display: flex;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .s07-phase {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #94A3B8;
+    }
+
+    .s07-phase.is-active {
+      color: #FFFFFF;
+    }
+
+    .s07-phase-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #4A5568;
+    }
+
+    .s07-phase.is-active .s07-phase-dot {
+      background-color: #DC2614;
+    }
+
+    .s07-badges-clip {
+      position: absolute;
+      inset: 0;
+    }
+
+    .s07-badge {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background-color: rgba(18, 22, 38, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 4px;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .s07-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #DC2614;
+    }
+
+    #s07-badge-salon { left: 1090px; top: 380px; }
+    #s07-badge-dormitorio { left: 680px; top: 330px; }
+    #s07-badge-cocina { left: 820px; top: 530px; }
+    #s07-badge-terraza { left: 1180px; top: 555px; }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s07-floorplan"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"floorLabel","type":"string","label":"Floor Label","default":"NIVEL 09"},
+      {"id":"floorDesc","type":"string","label":"Floor Description","default":"Tres dormitorios y 128 m² mirando al mar."},
+      {"id":"extractCta","type":"string","label":"Extraction CTA","default":"Sacar la planta →"},
+      {"id":"cardSubtitle","type":"string","label":"Cutaway Card Subtitle","default":"Del forjado a la llave"}
+    ]'
+  >
+    <!-- Pre-Extraction Right HUD -->
+    <div id="s07-pre-clip" class="clip s07-pre-clip" data-start="0" data-duration="1.5">
+      <div id="s07-pre-inner" class="s07-pre-card">
+        <div class="s07-eyebrow" data-var-text="floorLabel">NIVEL 09</div>
+        <h2 class="s07-pre-title" data-var-text="floorDesc">Tres dormitorios y 128 m² mirando al mar.</h2>
+        <div class="s07-cta-pill" data-var-text="extractCta">Sacar la planta →</div>
+      </div>
+    </div>
+
+    <!-- Post-Extraction Projected Room Badges -->
+    <div id="s07-badges-clip" class="clip s07-badges-clip" data-start="1.1" data-duration="2.15">
+      <div id="s07-badge-salon" class="s07-badge">
+        <span class="s07-badge-dot"></span>
+        <span>Salón 49 m²</span>
+      </div>
+      <div id="s07-badge-dormitorio" class="s07-badge">
+        <span class="s07-badge-dot"></span>
+        <span>Dormitorio 21 m²</span>
+      </div>
+      <div id="s07-badge-cocina" class="s07-badge">
+        <span class="s07-badge-dot"></span>
+        <span>Cocina abierta</span>
+      </div>
+      <div id="s07-badge-terraza" class="s07-badge">
+        <span class="s07-badge-dot"></span>
+        <span>Terraza 22 m²</span>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Frosted Cutaway Week Card -->
+    <div id="s07-week-clip" class="clip s07-week-clip" data-start="1.0" data-duration="2.25">
+      <div id="s07-week-inner" class="s07-week-card">
+        <div class="s07-eyebrow" data-var-text="floorLabel">NIVEL 09</div>
+        <div class="s07-week-sub" data-var-text="cardSubtitle">Del forjado a la llave</div>
+        <div class="s07-week-row">
+          <span id="s07-week-num" class="s07-week-num">10</span>
+          <span class="s07-week-label">SEMANA DE OBRA</span>
+        </div>
+        <div class="s07-phases">
+          <span id="s07-ph-suelos" class="s07-phase is-active">
+            <span class="s07-phase-dot"></span>Suelos
+          </span>
+          <span id="s07-ph-tabiqueria" class="s07-phase">
+            <span class="s07-phase-dot"></span>Tabiquería
+          </span>
+          <span id="s07-ph-mobiliario" class="s07-phase">
+            <span class="s07-phase-dot"></span>Mobiliario
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const weekEl = document.getElementById('s07-week-num');
+    const phSuelos = document.getElementById('s07-ph-suelos');
+    const phTabiqueria = document.getElementById('s07-ph-tabiqueria');
+    const phMobiliario = document.getElementById('s07-ph-mobiliario');
+
+    const weekProxy = { w: 10 };
+    const tl = gsap.timeline({ paused: true });
+
+    // Pre-extraction HUD in & out
+    tl.fromTo(
+      '#s07-pre-inner',
+      { opacity: 0, x: 32 },
+      { opacity: 1, x: 0, duration: 0.35, ease: 'power3.out' },
+      0.05
+    );
+    tl.fromTo(
+      '#s07-pre-inner',
+      { opacity: 1, x: 0 },
+      { opacity: 0, x: 24, duration: 0.25, ease: 'power2.in', immediateRender: false },
+      1.12
+    );
+
+    // Cutaway Week Card entrance + deterministic week counter 10 -> 14
+    tl.fromTo(
+      '#s07-week-inner',
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.4, ease: 'power4.out' },
+      1.05
+    );
+    tl.fromTo(
+      weekProxy,
+      { w: 10 },
+      {
+        w: 14,
+        duration: 1.85,
+        ease: 'none',
+        onUpdate: () => {
+          const wk = Math.round(weekProxy.w);
+          if (weekEl) weekEl.textContent = String(wk);
+          if (phSuelos) phSuelos.classList.toggle('is-active', wk >= 10);
+          if (phTabiqueria) phTabiqueria.classList.toggle('is-active', wk >= 12);
+          if (phMobiliario) phMobiliario.classList.toggle('is-active', wk >= 13);
+        },
+      },
+      1.2
+    );
+
+    // Staggered 3D-projected room badges reveal
+    tl.fromTo('#s07-badge-salon', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 1.25);
+    tl.fromTo('#s07-badge-dormitorio', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 1.38);
+    tl.fromTo('#s07-badge-cocina', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 1.52);
+    tl.fromTo('#s07-badge-terraza', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out' }, 1.66);
+
+    window.__timelines['s07-floorplan'] = tl;
+  </script>
+</template>

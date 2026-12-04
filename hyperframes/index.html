@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"brandName","type":"string","label":"Brand Wordmark","default":"NIVEL"},
+    {"id":"ctaLabel","type":"string","label":"Primary CTA","default":"Pide presupuesto"},
+    {"id":"signalRed","type":"color","label":"Signal Crane Red","default":"#DC2614"},
+    {"id":"steelDark","type":"color","label":"Deep Steel Navy","default":"#121626"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+    <title>PROJECT: STEEL EXPERIENCE — NIVEL Grupo Constructor</title>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <style>
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #EDF1F5;
+      }
+
+      #steel-stage-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+        z-index: 0;
+      }
+
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 10;
+      }
+
+      .overlay-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 30;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="23.267"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Persistent Deterministic 3D WebGL Stage (driven by hf-seek) -->
+      <canvas id="steel-stage-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <!-- S01–S09 Modular Sub-Compositions (Track 1: Graphics) -->
+      <div
+        id="s01-hero"
+        class="scene-host"
+        data-composition-id="s01-hero"
+        data-composition-src="compositions/s01-hero.html"
+        data-start="0"
+        data-duration="2.25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s02-spec-band"
+        class="scene-host"
+        data-composition-id="s02-spec-band"
+        data-composition-src="compositions/s02-spec-band.html"
+        data-start="2.25"
+        data-duration="2.25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s03-disciplines-kpi"
+        class="scene-host"
+        data-composition-id="s03-disciplines-kpi"
+        data-composition-src="compositions/s03-disciplines-kpi.html"
+        data-start="4.5"
+        data-duration="2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s04-highway-portal"
+        class="scene-host"
+        data-composition-id="s04-highway-portal"
+        data-composition-src="compositions/s04-highway-portal.html"
+        data-start="6.5"
+        data-duration="1.75"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s05-coastal"
+        class="scene-host"
+        data-composition-id="s05-coastal"
+        data-composition-src="compositions/s05-coastal.html"
+        data-start="8.25"
+        data-duration="1.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s06-tower-telemetry"
+        class="scene-host"
+        data-composition-id="s06-tower-telemetry"
+        data-composition-src="compositions/s06-tower-telemetry.html"
+        data-start="9.75"
+        data-duration="3.25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s07-floorplan"
+        class="scene-host"
+        data-composition-id="s07-floorplan"
+        data-composition-src="compositions/s07-floorplan.html"
+        data-start="13"
+        data-duration="3.25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s08-machinery"
+        class="scene-host"
+        data-composition-id="s08-machinery"
+        data-composition-src="compositions/s08-machinery.html"
+        data-start="16.25"
+        data-duration="2.983"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="s09-outro"
+        class="scene-host"
+        data-composition-id="s09-outro"
+        data-composition-src="compositions/s09-outro.html"
+        data-start="19.267"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Persistent Adaptive Top Navigation (Track 2: Overlay) -->
+      <div
+        id="nav-overlay"
+        class="overlay-host"
+        data-composition-id="nav-overlay"
+        data-composition-src="compositions/nav-overlay.html"
+        data-start="0"
+        data-duration="23.267"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+
+    <!-- Root Master Timeline -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines['main'] = tl;
+    </script>
+
+    <!-- Deterministic 3D Stage Bridge (window.__steelHyperframes + hf-seek + __hf.buildReady['steel-3d']) -->
+    <script type="module">
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      const canvas = document.getElementById('steel-stage-canvas');
+
+      const readyPromise = (async () => {
+        try {
+          const mod = await import('./lib/steel-engine.bundle.js');
+          const opts = {
+            width: 1920,
+            height: 1080,
+            dpr: 1,
+            quality: 'high',
+            antialias: true,
+            preserveDrawingBuffer: true,
+            readyKey: 'steel-3d-adapter',
+          };
+
+          if (window.__steelHyperframes && typeof window.__steelHyperframes.mount === 'function') {
+            await window.__steelHyperframes.mount(canvas, opts);
+          } else if (typeof mod.mountHyperframesStage === 'function') {
+            await mod.mountHyperframesStage(canvas, opts);
+          } else if (typeof mod.SteelSceneController === 'function') {
+            const controller = new mod.SteelSceneController();
+            await controller.initialize(canvas, opts);
+            window.addEventListener('hf-seek', (event) => {
+              const t = event && event.detail ? event.detail.time : 0;
+              controller.seek(t);
+              controller.render();
+            });
+            controller.seek(0);
+            controller.render();
+          }
+        } catch (err) {
+          console.warn('[steel-3d] WebGL fallback active:', err);
+        }
+      })();
+
+      window.__hf.buildReady['steel-3d'] = readyPromise;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      color: #121626;
+      pointer-events: none;
+    }
+
+    .s01-blurb-wrap {
+      position: absolute;
+      top: 120px;
+      right: 96px;
+      width: 390px;
+    }
+
+    .s01-blurb-text {
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: #1E2438;
+      text-align: right;
+    }
+
+    .s01-hero-center {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 425px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .s01-wordmark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding-left: 200px;
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 168px;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: #121626;
+    }
+
+    .s01-ibeam-slot {
+      width: 260px;
+      height: 160px;
+      display: inline-block;
+    }
+
+    .s01-subtitle {
+      margin-top: 86px;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #1E2438;
+    }
+
+    .s01-cue-wrap {
+      position: absolute;
+      right: 96px;
+      bottom: 84px;
+    }
+
+    .s01-cue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border: 1px solid rgba(18, 22, 38, 0.22);
+      background: rgba(237, 241, 245, 0.88);
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #121626;
+    }
+
+    .s01-cue-arrow {
+      color: #B81E0E;
+      font-weight: 900;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s01-hero"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"brandLeft","type":"string","label":"Hero Left Glyph","default":"N"},
+      {"id":"brandRight","type":"string","label":"Hero Right Glyphs","default":"VEL"},
+      {"id":"subtitle","type":"string","label":"Hero Subtitle","default":"GRUPO CONSTRUCTOR"},
+      {"id":"blurb","type":"string","label":"Top-Right Description","default":"Edificios de viviendas y obra civil entre Manilva y Nerja. Con grúas, camiones y planta de hormigón propios."},
+      {"id":"scrollCue","type":"string","label":"Scroll Cue Label","default":"DESLIZA PARA LEVANTAR LA I"},
+      {"id":"accentRed","type":"color","label":"Signal Red","default":"#DC2614"}
+    ]'
+  >
+    <div id="s01-blurb-clip" class="clip s01-blurb-wrap" data-start="0" data-duration="2.25">
+      <div id="s01-blurb-inner">
+        <p class="s01-blurb-text" data-var-text="blurb">
+          Edificios de viviendas y obra civil entre Manilva y Nerja. Con grúas, camiones y planta de hormigón propios.
+        </p>
+      </div>
+    </div>
+
+    <div id="s01-hero-clip" class="clip s01-hero-center" data-start="0" data-duration="2.25">
+      <div id="s01-hero-inner">
+        <div class="s01-wordmark">
+          <span data-var-text="brandLeft">N</span>
+          <span class="s01-ibeam-slot" aria-hidden="true"></span>
+          <span data-var-text="brandRight">VEL</span>
+        </div>
+        <div class="s01-subtitle" data-var-text="subtitle">GRUPO CONSTRUCTOR</div>
+      </div>
+    </div>
+
+    <div id="s01-cue-clip" class="clip s01-cue-wrap" data-start="0" data-duration="2.25">
+      <div id="s01-cue-inner" class="s01-cue-pill">
+        <span data-var-text="scrollCue">DESLIZA PARA LEVANTAR LA I</span>
+        <span class="s01-cue-arrow">↓</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Entrance settle (0.00s - 0.55s)
+    tl.fromTo(
+      '#s01-hero-inner',
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.5, ease: 'power4.out' },
+      0
+    );
+    tl.fromTo(
+      '#s01-blurb-inner',
+      { opacity: 0, y: -12 },
+      { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' },
+      0.1
+    );
+    tl.fromTo(
+      '#s01-cue-inner',
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' },
+      0.2
+    );
+
+    // Crane drop transition out (1.60s - 2.20s)
+    tl.fromTo(
+      '#s01-hero-inner',
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -72, duration: 0.58, ease: 'power3.in', immediateRender: false },
+      1.6
+    );
+    tl.fromTo(
+      '#s01-blurb-inner',
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -32, duration: 0.48, ease: 'power2.in', immediateRender: false },
+      1.65
+    );
+    tl.fromTo(
+      '#s01-cue-inner',
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: 24, duration: 0.42, ease: 'power2.in', immediateRender: false },
+      1.62
+    );
+
+    window.__timelines['s01-hero'] = tl;
+  </script>
+</template>

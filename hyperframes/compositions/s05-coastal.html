@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      color: #121626;
+      pointer-events: none;
+    }
+
+    .s05-editorial-clip {
+      position: absolute;
+      left: 96px;
+      top: 320px;
+      width: 390px;
+    }
+
+    .s05-editorial-card {
+      padding: 24px 28px;
+      background: rgba(237, 241, 245, 0.88);
+      border-left: 3px solid #DC2614;
+    }
+
+    .s05-eyebrow {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B81E0E;
+      margin-bottom: 12px;
+    }
+
+    .s05-heading {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #121626;
+      margin-bottom: 14px;
+    }
+
+    .s05-body {
+      font-size: 15px;
+      line-height: 1.52;
+      color: #1E2438;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s05-coastal"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"eyebrow","type":"string","label":"Site Eyebrow","default":"RESIDENCIAL LAS ADELFAS, ESTEPONA"},
+      {"id":"heading","type":"string","label":"Site Heading","default":"De un solar vacío a una torre de 15 plantas."},
+      {"id":"body","type":"string","label":"Site Description","default":"Seiscientos cuarenta días, cuatro fases y el mismo equipo de principio a fin. Baja para ver cómo sube, planta a planta."}
+    ]'
+  >
+    <div id="s05-editorial-clip" class="clip s05-editorial-clip" data-start="0" data-duration="1.5">
+      <div id="s05-editorial-inner" class="s05-editorial-card">
+        <div class="s05-eyebrow" data-var-text="eyebrow">RESIDENCIAL LAS ADELFAS, ESTEPONA</div>
+        <h2 class="s05-heading" data-var-text="heading">De un solar vacío a una torre de 15 plantas.</h2>
+        <p class="s05-body" data-var-text="body">
+          Seiscientos cuarenta días, cuatro fases y el mismo equipo de principio a fin. Baja para ver cómo sube, planta a planta.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Coastal approach reveals editorial narrative on left margin (0.45s - 1.15s)
+    tl.fromTo(
+      '#s05-editorial-inner',
+      { opacity: 0, x: -36 },
+      { opacity: 1, x: 0, duration: 0.65, ease: 'power4.out' },
+      0.45
+    );
+
+    window.__timelines['s05-coastal'] = tl;
+  </script>
+</template>

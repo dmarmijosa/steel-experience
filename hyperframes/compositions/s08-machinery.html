@@ -1,0 +1,248 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .s08-spread-clip {
+      position: absolute;
+      inset: 0;
+    }
+
+    .s08-spread {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* Left editorial architectural light split (keeps center/right open for 3D wheel loader) */
+    .s08-left-bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 44%;
+      background: linear-gradient(90deg, rgba(237, 241, 245, 0.96) 0%, rgba(237, 241, 245, 0.88) 78%, rgba(237, 241, 245, 0) 100%);
+    }
+
+    /* Right desaturated architectural framing overlay (translucent so 3D wheel loader shines through) */
+    .s08-right-bg {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 48%;
+      background: linear-gradient(180deg, rgba(200, 210, 220, 0.22) 0%, rgba(155, 168, 184, 0.14) 52%, rgba(93, 106, 122, 0.26) 100%);
+      overflow: hidden;
+    }
+
+    /* Bold Signal-Red Diagonal Wipe Band (~14 deg skew via GSAP) */
+    .s08-red-band {
+      position: absolute;
+      left: 660px;
+      top: -160px;
+      width: 210px;
+      height: 1420px;
+      background-color: rgba(220, 38, 20, 0.88);
+    }
+
+    .s08-copy-block {
+      position: absolute;
+      left: 96px;
+      top: 230px;
+      width: 620px;
+      z-index: 4;
+    }
+
+    .s08-eyebrow {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #1E2438;
+      margin-bottom: 18px;
+    }
+
+    .s08-title-line {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 108px;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+    }
+
+    .s08-title-red {
+      color: #DC2614;
+    }
+
+    .s08-title-dark {
+      color: #121626;
+    }
+
+    .s08-inset-caption {
+      position: absolute;
+      left: 96px;
+      bottom: 84px;
+      padding: 16px 22px;
+      background-color: #121626;
+      color: #FFFFFF;
+      border-left: 4px solid #DC2614;
+      z-index: 4;
+    }
+
+    .s08-inset-code {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #FF5240;
+      margin-bottom: 6px;
+    }
+
+    .s08-inset-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* Late scroll-reveal white band transitioning into S09 */
+    .s08-outro-peek {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 360px;
+      background-color: #EDF1F5;
+      border-top: 2px solid rgba(18, 22, 38, 0.14);
+      padding: 64px 96px;
+      z-index: 8;
+    }
+
+    .s08-peek-line {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s08-machinery"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"eyebrow","type":"string","label":"Machinery Eyebrow","default":"HECHOS PARA EL"},
+      {"id":"headlineTop","type":"string","label":"Headline Line 1","default":"TRABAJO"},
+      {"id":"headlineBottom","type":"string","label":"Headline Line 2","default":"PESADO."},
+      {"id":"specTag","type":"string","label":"Machinery Tag","default":"PALA CARGADORA NIVEL · 24T"}
+    ]'
+  >
+    <div id="s08-spread-clip" class="clip s08-spread-clip" data-start="0" data-duration="2.983">
+      <div id="s08-spread-inner" class="s08-spread">
+        <div class="s08-left-bg" data-layout-ignore></div>
+
+        <!-- Right Monochrome Architectural Concrete Grid -->
+        <div class="s08-right-bg" data-layout-ignore>
+          <svg width="922" height="1080" viewBox="0 0 922 1080" fill="none" aria-hidden="true">
+            <g opacity="0.32" stroke="#121626" stroke-width="2">
+              <line x1="80" y1="0" x2="80" y2="1080" />
+              <line x1="260" y1="0" x2="260" y2="1080" />
+              <line x1="440" y1="0" x2="440" y2="1080" />
+              <line x1="620" y1="0" x2="620" y2="1080" />
+              <line x1="800" y1="0" x2="800" y2="1080" />
+              <line x1="0" y1="220" x2="922" y2="220" />
+              <line x1="0" y1="420" x2="922" y2="420" />
+              <line x1="0" y1="620" x2="922" y2="620" />
+              <line x1="0" y1="820" x2="922" y2="820" />
+            </g>
+            <!-- Stylized heavy site concrete slabs -->
+            <rect x="180" y="220" width="540" height="44" fill="#1E2438" opacity="0.28" />
+            <rect x="180" y="420" width="540" height="44" fill="#1E2438" opacity="0.34" />
+            <rect x="180" y="620" width="540" height="44" fill="#1E2438" opacity="0.40" />
+          </svg>
+        </div>
+
+        <!-- Diagonal Signal-Red Wipe Band -->
+        <div id="s08-red-band" class="s08-red-band" data-layout-ignore data-layout-allow-overflow></div>
+
+        <!-- Left Editorial Lockup -->
+        <div id="s08-copy-block" class="s08-copy-block">
+          <div class="s08-eyebrow" data-var-text="eyebrow">HECHOS PARA EL</div>
+          <div class="s08-title-line s08-title-red" data-var-text="headlineTop">TRABAJO</div>
+          <div class="s08-title-line s08-title-dark" data-var-text="headlineBottom">PESADO.</div>
+        </div>
+
+        <div id="s08-inset-caption" class="s08-inset-caption">
+          <div class="s08-inset-code" data-var-text="specTag">PALA CARGADORA NIVEL · 24T</div>
+          <div class="s08-inset-text">Maquinaria de movimiento de tierras y excavación propia</div>
+        </div>
+
+        <!-- Late Scroll Reveal of Flota Propia -->
+        <div id="s08-outro-peek" class="s08-outro-peek">
+          <div class="s08-peek-line s08-title-dark">FLOTA PROPIA.</div>
+          <div class="s08-peek-line s08-title-red">EQUIPOS PROPIOS.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Full-height diagonal red wipe sweeps up from bottom (0.00s - 0.50s)
+    tl.fromTo(
+      '#s08-spread-inner',
+      { y: 1080 },
+      { y: 0, duration: 0.48, ease: 'power4.out' },
+      0
+    );
+
+    // Diagonal column locks into ~14 deg slant
+    tl.fromTo(
+      '#s08-red-band',
+      { skewX: -14, x: 180 },
+      { skewX: -14, x: 0, duration: 0.65, ease: 'power4.out' },
+      0.08
+    );
+
+    // Editorial headline punch-in
+    tl.fromTo(
+      '#s08-copy-block',
+      { opacity: 0, x: -48 },
+      { opacity: 1, x: 0, duration: 0.45, ease: 'power4.out' },
+      0.24
+    );
+
+    tl.fromTo(
+      '#s08-inset-caption',
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' },
+      0.42
+    );
+
+    // Fade inset caption out cleanly before outro peek slides up
+    tl.fromTo(
+      '#s08-inset-caption',
+      { opacity: 1, y: 0 },
+      { opacity: 0, y: -24, duration: 0.25, ease: 'power2.in', immediateRender: false },
+      2.05
+    );
+
+    // Late scroll reveal (2.25s - 2.90s)
+    tl.fromTo(
+      '#s08-outro-peek',
+      { y: 380 },
+      { y: 0, duration: 0.62, ease: 'power3.inOut' },
+      2.25
+    );
+
+    window.__timelines['s08-machinery'] = tl;
+  </script>
+</template>

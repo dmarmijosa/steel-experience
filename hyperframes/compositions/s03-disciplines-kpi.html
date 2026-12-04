@@ -1,0 +1,329 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      color: #FFFFFF;
+      pointer-events: none;
+    }
+
+    .s03-panel-clip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 520px;
+    }
+
+    .s03-panel {
+      position: absolute;
+      inset: 0;
+      background-color: #121626;
+      border-top: 2px solid rgba(255, 255, 255, 0.14);
+      padding: 44px 96px 26px 96px;
+      overflow: hidden;
+    }
+
+    .s03-stage-a,
+    .s03-stage-b {
+      position: absolute;
+      top: 44px;
+      left: 96px;
+      right: 96px;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .s03-title {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      max-width: 440px;
+    }
+
+    .s03-cards {
+      display: flex;
+      gap: 24px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .s03-card {
+      width: 310px;
+      height: 230px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 4px;
+    }
+
+    .s03-card-concrete {
+      background-color: #EDF1F5;
+      color: #121626;
+    }
+
+    .s03-card-steel {
+      background-color: #1E2438;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .s03-card-civil {
+      background-color: #DC2614;
+      color: #FFFFFF;
+    }
+
+    .s03-card-num {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      opacity: 0.8;
+    }
+
+    .s03-card-name {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .s03-card-desc {
+      font-size: 14px;
+      line-height: 1.45;
+      opacity: 0.9;
+    }
+
+    .s03-kpi-row {
+      display: flex;
+      gap: 72px;
+      align-items: flex-start;
+    }
+
+    .s03-kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s03-kpi-val {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s03-kpi-zero {
+      color: #FF5240;
+    }
+
+    .s03-kpi-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #D8E0E8;
+      max-width: 190px;
+      line-height: 1.35;
+    }
+
+    .s03-callout {
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      max-width: 470px;
+      text-align: right;
+    }
+
+    .s03-callout-accent {
+      color: #FF5240;
+    }
+
+    .s03-marquee-shell {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 24px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+    }
+
+    .s03-marquee-track {
+      display: flex;
+      gap: 44px;
+      white-space: nowrap;
+      font-family: var(--font-display, 'Montserrat', 'Inter', sans-serif);
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .s03-marquee-outline {
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .s03-marquee-sep {
+      color: #FF5240;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s03-disciplines-kpi"
+    data-width="1920"
+    data-height="1080"
+    data-composition-variables='[
+      {"id":"disciplinesTitle","type":"string","label":"Disciplines Title","default":"Tres oficios. Un solo equipo."},
+      {"id":"kpiCranes","type":"number","label":"Tower Cranes KPI","default":17,"min":1,"max":99},
+      {"id":"kpiHomes","type":"number","label":"Homes KPI","default":237,"min":1,"max":999},
+      {"id":"kpiIncidents","type":"number","label":"Incidents KPI","default":0,"min":0,"max":10}
+    ]'
+  >
+    <div id="s03-panel-clip" class="clip s03-panel-clip" data-start="0" data-duration="2">
+      <div id="s03-panel-inner" class="s03-panel">
+        <!-- Sub-beat S03a: 3 Disciplines -->
+        <div id="s03-stage-a" class="s03-stage-a">
+          <h2 class="s03-title" data-var-text="disciplinesTitle">Tres oficios. Un solo equipo.</h2>
+          <div class="s03-cards">
+            <div class="s03-card s03-card-concrete">
+              <span class="s03-card-num">01 / PLANTA PROPIA</span>
+              <div>
+                <div class="s03-card-name">Hormigón</div>
+                <div class="s03-card-desc">Dosificación certificada y bombeo directo en obra.</div>
+              </div>
+            </div>
+            <div class="s03-card s03-card-steel">
+              <span class="s03-card-num">02 / S355 ESTRUCTURAL</span>
+              <div>
+                <div class="s03-card-name">Acero</div>
+                <div class="s03-card-desc">Armado, montaje y soldadura de alta precisión.</div>
+              </div>
+            </div>
+            <div class="s03-card s03-card-civil">
+              <span class="s03-card-num">03 / INFRAESTRUCTURA</span>
+              <div>
+                <div class="s03-card-name">Obra civil</div>
+                <div class="s03-card-desc">Cimentación profunda, viales y urbanización costera.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-beat S03b: KPIs -->
+        <div id="s03-stage-b" class="s03-stage-b">
+          <div class="s03-kpi-row">
+            <div class="s03-kpi-item">
+              <div id="s03-kpi-cranes" class="s03-kpi-val">17</div>
+              <div class="s03-kpi-label">grúas torre en obra</div>
+            </div>
+            <div class="s03-kpi-item">
+              <div id="s03-kpi-homes" class="s03-kpi-val">237</div>
+              <div class="s03-kpi-label">viviendas en curso</div>
+            </div>
+            <div class="s03-kpi-item">
+              <div id="s03-kpi-incidents" class="s03-kpi-val s03-kpi-zero">0</div>
+              <div class="s03-kpi-label">accidentes con baja</div>
+            </div>
+          </div>
+          <div class="s03-callout">
+            ¿Tienes algo <span class="s03-callout-accent">pesado</span> que levantar?
+          </div>
+        </div>
+
+        <div class="s03-marquee-shell" data-layout-allow-overflow>
+          <div id="s03-marquee-track" class="s03-marquee-track">
+            <span>ESTRUCTURAS DE ACERO</span>
+            <span class="s03-marquee-sep">I</span>
+            <span class="s03-marquee-outline">HORMIGÓN</span>
+            <span class="s03-marquee-sep">I</span>
+            <span>OBRA CIVIL</span>
+            <span class="s03-marquee-sep">I</span>
+            <span>ESTRUCTURAS DE ACERO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const vars = (window.__hyperframes && window.__hyperframes.getVariables)
+      ? window.__hyperframes.getVariables()
+      : {};
+    const targetCranes = Number(vars.kpiCranes ?? 17);
+    const targetHomes = Number(vars.kpiHomes ?? 237);
+    const targetIncidents = Number(vars.kpiIncidents ?? 0);
+
+    const cranesEl = document.getElementById('s03-kpi-cranes');
+    const homesEl = document.getElementById('s03-kpi-homes');
+    const incidentsEl = document.getElementById('s03-kpi-incidents');
+
+    const counterProxy = { p: 0 };
+    const tl = gsap.timeline({ paused: true });
+
+    // S03a visible 0.00s - 0.88s, slides left out cleanly before S03b enters
+    tl.fromTo(
+      '#s03-stage-a',
+      { opacity: 1, x: 0 },
+      { opacity: 0, x: -90, duration: 0.24, ease: 'power3.in' },
+      0.64
+    );
+
+    // S03b slides in 0.90s - 1.22s with deterministic KPI tick-up (zero overlap with S03a)
+    tl.fromTo(
+      '#s03-stage-b',
+      { opacity: 0, x: 90 },
+      { opacity: 1, x: 0, duration: 0.32, ease: 'power4.out' },
+      0.9
+    );
+
+    tl.fromTo(
+      counterProxy,
+      { p: 0 },
+      {
+        p: 1,
+        duration: 0.65,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (cranesEl) cranesEl.textContent = String(Math.round(targetCranes * counterProxy.p));
+          if (homesEl) homesEl.textContent = String(Math.round(targetHomes * counterProxy.p));
+          if (incidentsEl) incidentsEl.textContent = String(Math.round(targetIncidents * counterProxy.p));
+        },
+      },
+      0.92
+    );
+
+    // Continuous marquee scrub
+    tl.fromTo(
+      '#s03-marquee-track',
+      { x: -120 },
+      { x: -780, duration: 1.95, ease: 'none' },
+      0
+    );
+
+    // Panel drops away cleanly at 1.65s - 1.96s to reveal full-bleed highway (S04)
+    tl.fromTo(
+      '#s03-panel-inner',
+      { y: 0 },
+      { y: 530, duration: 0.32, ease: 'power3.in' },
+      1.64
+    );
+
+    window.__timelines['s03-disciplines-kpi'] = tl;
+  </script>
+</template>
