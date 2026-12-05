@@ -10,6 +10,7 @@ import type { ProjectedAnchor } from '@steel/scene-engine';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { I18nService, type Locale } from './i18n.service';
 import { ReducedMotionService } from './reduced-motion.service';
 
 export type TimelineSnapshot = ScrollState;
@@ -20,6 +21,8 @@ export interface SteelAppAutomationHook {
   getState(): TimelineSnapshot;
   scrollToScene(sceneId: SceneId): void;
   extractFloorplan(): void;
+  setLocale(locale: Locale): void;
+  getLocale(): Locale;
 }
 
 declare global {
@@ -32,6 +35,7 @@ declare global {
 export class TimelineService {
   private readonly destroyRef = inject(DestroyRef);
   private readonly reducedMotion = inject(ReducedMotionService);
+  private readonly i18n = inject(I18nService);
 
   private readonly _progress = signal(0);
   private readonly _projectedAnchors = signal<readonly ProjectedAnchor[]>([]);
@@ -252,6 +256,8 @@ export class TimelineService {
       getState: () => this.state(),
       scrollToScene: (sceneId: SceneId) => this.scrollToScene(sceneId, true),
       extractFloorplan: () => this.extractFloorplan(),
+      setLocale: (locale: Locale) => this.i18n.setLocale(locale),
+      getLocale: () => this.i18n.locale(),
     };
   }
 }

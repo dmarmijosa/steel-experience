@@ -4,7 +4,7 @@
   [attr.data-scene]="state().activeScene"
   [attr.data-frame]="state().frame"
 >
-  <a class="skip-link" href="#steel-main">Saltar al contenido</a>
+  <a class="skip-link" href="#steel-main">{{ i18n.t('app.skipToContent') }}</a>
 
   <!-- Fixed Full-Viewport 3D WebGL / Fallback Stage (z-index: 0) -->
   <steel-stage-canvas />

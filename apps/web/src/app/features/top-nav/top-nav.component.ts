@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { I18nService } from '../../core/i18n.service';
 import { NavigationService } from '../../core/navigation.service';
 import { TimelineService } from '../../core/timeline.service';
 
@@ -11,6 +12,7 @@ import { TimelineService } from '../../core/timeline.service';
 })
 export class TopNavComponent {
   readonly nav = inject(NavigationService);
+  readonly i18n = inject(I18nService);
   private readonly timeline = inject(TimelineService);
 
   readonly state = this.timeline.state;

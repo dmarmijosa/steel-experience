@@ -1,12 +1,12 @@
 @if (isVisible()) {
   <section
     class="disciplines-band"
-    aria-label="Tres oficios e indicadores de obra"
+    [attr.aria-label]="i18n.t('disciplines.sectionAria')"
     [style.opacity]="bandOpacity()"
     [style.transform]="bandTransform()"
   >
     <div class="band-stage">
-      <!-- Sub-beat S03a: Tres oficios -->
+      <!-- Sub-beat S03a: Three trades -->
       <div
         class="sub-beat sub-beat--disciplines"
         [class.sub-beat--inactive]="disciplinesOpacity() < 0.05"
@@ -15,32 +15,32 @@
         [attr.aria-hidden]="disciplinesOpacity() < 0.05"
       >
         <div class="disciplines-header">
-          <p class="micro-eyebrow eyebrow-muted">CAPACIDAD INTEGRAL</p>
-          <h2 class="disciplines-title">Tres oficios. Un solo equipo.</h2>
+          <p class="micro-eyebrow eyebrow-muted">{{ i18n.t('disciplines.eyebrow') }}</p>
+          <h2 class="disciplines-title">{{ i18n.t('disciplines.title') }}</h2>
         </div>
 
         <div class="discipline-cards">
           <article class="d-card d-card--concrete">
-            <span class="d-card__index micro-eyebrow">01</span>
-            <h3 class="d-card__title">Hormigón</h3>
+            <span class="d-card__index micro-eyebrow">{{ i18n.t('disciplines.cards.concrete.index') }}</span>
+            <h3 class="d-card__title">{{ i18n.t('disciplines.cards.concrete.title') }}</h3>
             <p class="d-card__desc">
-              Cimentaciones profundas, losas postensadas y planta dosificadora propia.
+              {{ i18n.t('disciplines.cards.concrete.desc') }}
             </p>
           </article>
 
           <article class="d-card d-card--steel">
-            <span class="d-card__index micro-eyebrow">02</span>
-            <h3 class="d-card__title">Acero</h3>
+            <span class="d-card__index micro-eyebrow">{{ i18n.t('disciplines.cards.steel.index') }}</span>
+            <h3 class="d-card__title">{{ i18n.t('disciplines.cards.steel.title') }}</h3>
             <p class="d-card__desc">
-              Fabricación y montaje de estructuras metálicas S355 de gran luz y precisión.
+              {{ i18n.t('disciplines.cards.steel.desc') }}
             </p>
           </article>
 
           <article class="d-card d-card--civil">
-            <span class="d-card__index micro-eyebrow">03</span>
-            <h3 class="d-card__title">Obra civil</h3>
+            <span class="d-card__index micro-eyebrow">{{ i18n.t('disciplines.cards.civil.index') }}</span>
+            <h3 class="d-card__title">{{ i18n.t('disciplines.cards.civil.title') }}</h3>
             <p class="d-card__desc">
-              Urbanización costera, contenciones y viales con flota y maquinaria propias.
+              {{ i18n.t('disciplines.cards.civil.desc') }}
             </p>
           </article>
         </div>
@@ -57,24 +57,24 @@
         <div class="kpi-row">
           <div class="kpi-item">
             <span class="kpi-value tabular-nums">{{ kpis().cranes }}</span>
-            <span class="kpi-label">grúas torre en obra</span>
+            <span class="kpi-label">{{ i18n.t('disciplines.kpis.cranesLabel') }}</span>
           </div>
           <div class="kpi-item">
             <span class="kpi-value tabular-nums">{{ kpis().homes }}</span>
-            <span class="kpi-label">viviendas en curso</span>
+            <span class="kpi-label">{{ i18n.t('disciplines.kpis.homesLabel') }}</span>
           </div>
           <div class="kpi-item">
             <span class="kpi-value kpi-value--zero tabular-nums">{{ kpis().incidents }}</span>
-            <span class="kpi-label">accidentes con baja</span>
+            <span class="kpi-label">{{ i18n.t('disciplines.kpis.incidentsLabel') }}</span>
           </div>
         </div>
 
         <div class="kpi-callout">
           <h2 class="kpi-headline">
-            ¿Tienes algo <span class="accent">pesado</span> que levantar?
+            {{ i18n.t('disciplines.callout.headlineBefore') }}<span class="accent">{{ i18n.t('disciplines.callout.headlineAccent') }}</span>{{ i18n.t('disciplines.callout.headlineAfter') }}
           </h2>
           <button type="button" class="kpi-cta" (click)="nav.openQuoteModal()">
-            Habla con ingeniería <span aria-hidden="true">→</span>
+            {{ i18n.t('disciplines.callout.cta') }} <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -82,17 +82,17 @@
 
     <div class="marquee-bar" aria-hidden="true">
       <div class="marquee-track" [class.marquee-track--static]="reducedMotion.prefersReducedMotion()">
-        <span>ESTRUCTURAS DE ACERO</span>
-        <span class="marquee-sep">I</span>
-        <span class="marquee-outline">HORMIGÓN</span>
-        <span class="marquee-sep">I</span>
-        <span>OBRA CIVIL</span>
-        <span class="marquee-sep">I</span>
-        <span>ESTRUCTURAS DE ACERO</span>
-        <span class="marquee-sep">I</span>
-        <span class="marquee-outline">HORMIGÓN</span>
-        <span class="marquee-sep">I</span>
-        <span>OBRA CIVIL</span>
+        <span>{{ i18n.t('disciplines.marquee.steel') }}</span>
+        <span class="marquee-sep">{{ i18n.t('disciplines.marquee.sep') }}</span>
+        <span class="marquee-outline">{{ i18n.t('disciplines.marquee.concrete') }}</span>
+        <span class="marquee-sep">{{ i18n.t('disciplines.marquee.sep') }}</span>
+        <span>{{ i18n.t('disciplines.marquee.civil') }}</span>
+        <span class="marquee-sep">{{ i18n.t('disciplines.marquee.sep') }}</span>
+        <span>{{ i18n.t('disciplines.marquee.steel') }}</span>
+        <span class="marquee-sep">{{ i18n.t('disciplines.marquee.sep') }}</span>
+        <span class="marquee-outline">{{ i18n.t('disciplines.marquee.concrete') }}</span>
+        <span class="marquee-sep">{{ i18n.t('disciplines.marquee.sep') }}</span>
+        <span>{{ i18n.t('disciplines.marquee.civil') }}</span>
       </div>
     </div>
   </section>

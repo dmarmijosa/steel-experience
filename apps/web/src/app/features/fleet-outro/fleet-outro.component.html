@@ -1,18 +1,17 @@
 @if (isVisible()) {
   <section
     class="fleet-outro"
-    aria-label="Flota propia y cierre NIVEL Grupo Constructor"
+    [attr.aria-label]="i18n.t('outro.sectionAria')"
     [style.opacity]="opacity()"
   >
     <div class="outro-top" [style.transform]="headlineTransform()">
-      <p class="micro-eyebrow outro-eyebrow">NIVEL · GRUPO CONSTRUCTOR</p>
+      <p class="micro-eyebrow outro-eyebrow">{{ i18n.t('outro.eyebrow') }}</p>
       <h2 class="outro-headline">
-        <span class="outro-headline__steel">FLOTA PROPIA.</span>
-        <span class="outro-headline__red">EQUIPOS PROPIOS.</span>
+        <span class="outro-headline__steel">{{ i18n.t('outro.headlineSteel') }}</span>
+        <span class="outro-headline__red">{{ i18n.t('outro.headlineRed') }}</span>
       </h2>
       <p class="outro-copy">
-        Logística pesada, planta de hormigón y ejecución estructural sin subcontratas críticas de
-        Manilva a Nerja.
+        {{ i18n.t('outro.copy') }}
       </p>
     </div>
 
@@ -23,8 +22,8 @@
           <rect x="64" y="42" width="356" height="148" rx="4" fill="#14182A" />
           <polygon points="330,42 420,42 420,190 278,190" fill="#F06418" />
           <polygon points="366,42 420,42 420,190 318,190" fill="#1E2438" opacity="0.28" />
-          <text x="92" y="114" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44" letter-spacing="-1">NIVEL</text>
-          <text x="94" y="138" fill="#8D99AE" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" letter-spacing="3">GRUPO CONSTRUCTOR</text>
+          <text x="92" y="114" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44" letter-spacing="-1">{{ i18n.t('outro.truckBrand') }}</text>
+          <text x="94" y="138" fill="#8D99AE" font-family="JetBrains Mono, monospace" font-weight="600" font-size="11" letter-spacing="3">{{ i18n.t('outro.truckSubtitle') }}</text>
           <path d="M428 84 H512 L548 132 V190 H428 Z" fill="#2A3244" />
           <polygon points="444,96 504,96 530,130 444,130" fill="#8D99AE" />
           <rect x="462" y="74" width="22" height="10" rx="3" fill="#F06418" />
@@ -43,17 +42,17 @@
 
     <footer class="outro-footer">
       <div class="footer-meta">
-        <span class="micro-eyebrow">MANILVA · ESTEPONA · MARBELLA · MÁLAGA · NERJA</span>
+        <span class="micro-eyebrow">{{ i18n.t('outro.footerCities') }}</span>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <span class="micro-eyebrow">S355 · HORMIGÓN PROPIO</span>
+        <span class="micro-eyebrow">{{ i18n.t('outro.footerSpec') }}</span>
       </div>
 
       <div class="footer-actions">
         <button type="button" class="outro-btn outro-btn--ghost" (click)="nav.scrollToTop()">
-          Volver arriba <span aria-hidden="true">↑</span>
+          {{ i18n.t('outro.backToTop') }} <span aria-hidden="true">↑</span>
         </button>
         <button type="button" class="outro-btn outro-btn--primary" (click)="nav.openQuoteModal()">
-          <span>Pide presupuesto</span>
+          <span>{{ i18n.t('outro.cta') }}</span>
           <span class="dot" aria-hidden="true"></span>
         </button>
       </div>

@@ -1,34 +1,35 @@
 @if (isVisible()) {
   <section
     class="spec-band"
-    aria-label="Especificaciones de estructuras de acero"
+    [attr.aria-label]="i18n.t('specBand.sectionAria')"
     [style.opacity]="bandOpacity()"
     [style.transform]="bandTransform()"
   >
     <div class="spec-grid">
       <div class="spec-col spec-col--left">
         <div class="mini-badge">
-          <span class="mini-badge__mark">N<span class="accent">I</span>VEL</span>
-          <span class="mini-badge__tag micro-eyebrow">ACERO ESTRUCTURAL</span>
+          <span class="mini-badge__mark">
+            {{ i18n.t('specBand.badgeLeft') }}<span class="accent">{{ i18n.t('specBand.badgeCenter') }}</span>{{ i18n.t('specBand.badgeRight') }}
+          </span>
+          <span class="mini-badge__tag micro-eyebrow">{{ i18n.t('specBand.badgeTag') }}</span>
         </div>
         <h2 class="spec-headline">
-          Levantamos, montamos y construimos las
-          <span class="accent">estructuras</span> que sostienen la costa.
+          {{ i18n.t('specBand.headlineBefore') }}<span class="accent">{{ i18n.t('specBand.headlineAccent') }}</span>{{ i18n.t('specBand.headlineAfter') }}
         </h2>
         <div class="ghost-links">
           <button type="button" class="ghost-link" (click)="nav.navigateTo('obras')">
-            Ver obras <span aria-hidden="true">→</span>
+            {{ i18n.t('specBand.ctaProjects') }} <span aria-hidden="true">→</span>
           </button>
           <button type="button" class="ghost-link" (click)="nav.openQuoteModal()">
-            Contacto <span aria-hidden="true">→</span>
+            {{ i18n.t('specBand.ctaContact') }} <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
 
-      <figure class="spec-col spec-col--blueprint" aria-label="Plano técnico perfil IPE NIVEL 300">
+      <figure class="spec-col spec-col--blueprint" [attr.aria-label]="i18n.t('specBand.blueprintAria')">
         <figcaption class="blueprint-caption tabular-nums">
-          <span class="blueprint-title">NIVEL 300</span>
-          <span class="blueprint-dims">300 × 150 mm, S355</span>
+          <span class="blueprint-title">{{ i18n.t('specBand.blueprintTitle') }}</span>
+          <span class="blueprint-dims">{{ i18n.t('specBand.blueprintDims') }}</span>
         </figcaption>
         <svg
           class="ibeam-svg"
@@ -36,7 +37,7 @@
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Sección transversal de viga I de acero 300 por 150 milímetros calidad S355"
+          [attr.aria-label]="i18n.t('specBand.svgAria')"
         >
           <!-- Dashed axes -->
           <line x1="130" y1="6" x2="130" y2="150" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-dasharray="4 4" />
@@ -46,13 +47,13 @@
           <line x1="38" y1="22" x2="38" y2="134" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
           <line x1="33" y1="22" x2="43" y2="22" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
           <line x1="33" y1="134" x2="43" y2="134" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
-          <text x="10" y="82" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="9">300</text>
+          <text x="10" y="82" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="9">{{ i18n.t('specBand.svgDimHeight') }}</text>
 
           <!-- Horizontal dimension line (150 mm) -->
           <line x1="80" y1="146" x2="180" y2="146" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
           <line x1="80" y1="141" x2="80" y2="151" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
           <line x1="180" y1="141" x2="180" y2="151" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
-          <text x="118" y="143" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="9">150</text>
+          <text x="118" y="143" fill="rgba(255,255,255,0.62)" font-family="JetBrains Mono, monospace" font-size="9">{{ i18n.t('specBand.svgDimWidth') }}</text>
 
           <!-- Signal-Red Hairline I-Beam Profile -->
           <path
@@ -64,24 +65,23 @@
 
           <!-- Technical callout tag -->
           <line x1="180" y1="29" x2="212" y2="18" stroke="rgba(220,38,20,0.85)" stroke-width="1" />
-          <text x="215" y="21" fill="#DC2614" font-family="JetBrains Mono, monospace" font-size="9">S355</text>
+          <text x="215" y="21" fill="#DC2614" font-family="JetBrains Mono, monospace" font-size="9">{{ i18n.t('specBand.svgGrade') }}</text>
         </svg>
       </figure>
 
       <div class="spec-col spec-col--right">
         <p class="spec-body">
-          Estructura, cerramientos y obra civil con grúas, camiones y planta de hormigón propios,
-          de Manilva a Nerja.
+          {{ i18n.t('specBand.body') }}
         </p>
         <div class="underlined-links">
           <button type="button" class="u-link" (click)="nav.navigateTo('maquinaria')">
-            Maquinaria
+            {{ i18n.t('specBand.linkMachinery') }}
           </button>
           <button type="button" class="u-link" (click)="nav.navigateTo('planta')">
-            Planta de hormigón
+            {{ i18n.t('specBand.linkPlant') }}
           </button>
           <button type="button" class="u-link" (click)="nav.openQuoteModal()">
-            Trabaja con nosotros
+            {{ i18n.t('specBand.linkCareers') }}
           </button>
         </div>
       </div>
@@ -89,13 +89,13 @@
 
     <div class="marquee-bar" aria-hidden="true">
       <div class="marquee-track" [class.marquee-track--static]="reducedMotion.prefersReducedMotion()">
-        <span>ESTRUCTURAS DE ACERO</span>
+        <span>{{ i18n.t('specBand.marquee') }}</span>
         <span class="marquee-sep">·</span>
-        <span>ESTRUCTURAS DE ACERO</span>
+        <span>{{ i18n.t('specBand.marquee') }}</span>
         <span class="marquee-sep">·</span>
-        <span>ESTRUCTURAS DE ACERO</span>
+        <span>{{ i18n.t('specBand.marquee') }}</span>
         <span class="marquee-sep">·</span>
-        <span>ESTRUCTURAS DE ACERO</span>
+        <span>{{ i18n.t('specBand.marquee') }}</span>
       </div>
     </div>
   </section>

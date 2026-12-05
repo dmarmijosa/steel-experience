@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { clamp, easeOutPower4, inverseLerp, smoothstep } from '@steel/motion-engine';
+import { I18nService } from '../../core/i18n.service';
 import { NavigationService } from '../../core/navigation.service';
 import { ReducedMotionService } from '../../core/reduced-motion.service';
 import { TimelineService } from '../../core/timeline.service';
@@ -13,6 +14,7 @@ import { TimelineService } from '../../core/timeline.service';
 })
 export class DisciplinesKpiComponent {
   readonly nav = inject(NavigationService);
+  readonly i18n = inject(I18nService);
   readonly reducedMotion = inject(ReducedMotionService);
   private readonly timeline = inject(TimelineService);
 

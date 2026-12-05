@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "NIVEL — Grupo Constructor | Estructuras de Acero y Obra Civil",
+    "description": "NIVEL Grupo Constructor: edificios de viviendas, estructuras de acero, hormigón y obra civil entre Manilva y Nerja con grúas, camiones y planta propios."
+  },
+  "app": {
+    "skipToContent": "Saltar al contenido"
+  },
+  "nav": {
+    "brandLeft": "N",
+    "brandCenter": "I",
+    "brandRight": "VEL",
+    "brandAria": "NIVEL Grupo Constructor — Volver al inicio",
+    "ariaLabel": "Navegación principal",
+    "items": {
+      "obras": "Obras",
+      "maquinaria": "Maquinaria",
+      "planta": "Planta",
+      "contacto": "Contacto"
+    },
+    "cta": "Pide presupuesto",
+    "languageSwitcherAria": "Seleccionar idioma",
+    "langEs": "ES",
+    "langEn": "EN",
+    "langEsAria": "Cambiar idioma a español",
+    "langEnAria": "Cambiar idioma a inglés"
+  },
+  "hero": {
+    "sectionAria": "Portada NIVEL Grupo Constructor",
+    "blurb": "Edificios de viviendas y obra civil entre Manilva y Nerja. Con grúas, camiones y planta de hormigón propios.",
+    "brandAria": "NIVEL",
+    "lockupLeft": "N",
+    "lockupCenter": "I",
+    "lockupRight": "VEL",
+    "subtitle": "GRUPO CONSTRUCTOR",
+    "scrollCue": "DESLIZA PARA LEVANTAR LA I"
+  },
+  "specBand": {
+    "sectionAria": "Especificaciones de estructuras de acero",
+    "badgeLeft": "N",
+    "badgeCenter": "I",
+    "badgeRight": "VEL",
+    "badgeTag": "ACERO ESTRUCTURAL",
+    "headlineBefore": "Levantamos, montamos y construimos las ",
+    "headlineAccent": "estructuras",
+    "headlineAfter": " que sostienen la costa.",
+    "ctaProjects": "Ver obras",
+    "ctaContact": "Contacto",
+    "blueprintAria": "Plano técnico perfil IPE NIVEL 300",
+    "blueprintTitle": "NIVEL 300",
+    "blueprintDims": "300 × 150 mm, S355",
+    "svgAria": "Sección transversal de viga I de acero 300 por 150 milímetros calidad S355",
+    "svgDimHeight": "300",
+    "svgDimWidth": "150",
+    "svgGrade": "S355",
+    "body": "Estructura, cerramientos y obra civil con grúas, camiones y planta de hormigón propios, de Manilva a Nerja.",
+    "linkMachinery": "Maquinaria",
+    "linkPlant": "Planta de hormigón",
+    "linkCareers": "Trabaja con nosotros",
+    "marquee": "ESTRUCTURAS DE ACERO"
+  },
+  "disciplines": {
+    "sectionAria": "Tres oficios e indicadores de obra",
+    "eyebrow": "CAPACIDAD INTEGRAL",
+    "title": "Tres oficios. Un solo equipo.",
+    "cards": {
+      "concrete": {
+        "index": "01",
+        "title": "Hormigón",
+        "desc": "Cimentaciones profundas, losas postensadas y planta dosificadora propia."
+      },
+      "steel": {
+        "index": "02",
+        "title": "Acero",
+        "desc": "Fabricación y montaje de estructuras metálicas S355 de gran luz y precisión."
+      },
+      "civil": {
+        "index": "03",
+        "title": "Obra civil",
+        "desc": "Urbanización costera, contenciones y viales con flota y maquinaria propias."
+      }
+    },
+    "kpis": {
+      "cranesLabel": "grúas torre en obra",
+      "homesLabel": "viviendas en curso",
+      "incidentsLabel": "accidentes con baja"
+    },
+    "callout": {
+      "headlineBefore": "¿Tienes algo ",
+      "headlineAccent": "pesado",
+      "headlineAfter": " que levantar?",
+      "cta": "Habla con ingeniería"
+    },
+    "marquee": {
+      "steel": "ESTRUCTURAS DE ACERO",
+      "concrete": "HORMIGÓN",
+      "civil": "OBRA CIVIL",
+      "sep": "I"
+    }
+  },
+  "tower": {
+    "sectionAria": "Seguimiento de obra Residencial Las Adelfas",
+    "location": "RESIDENCIAL LAS ADELFAS, ESTEPONA",
+    "heading": "De un solar vacío a una torre de 15 plantas.",
+    "body": "Seiscientos cuarenta días, cuatro fases y el mismo equipo de principio a fin. Baja para ver cómo sube, planta a planta.",
+    "telemetryAria": "Telemetría de construcción día 79 a 640",
+    "dayLabel": "DÍA",
+    "milestoneDay": "día {{day}}",
+    "milestones": {
+      "cimentacion": "Cimentación",
+      "estructura": "Estructura",
+      "cerramientos": "Cerramientos",
+      "entrega": "Entrega de llaves"
+    }
+  },
+  "floorplan": {
+    "sectionAria": "Inspección Nivel 09 — Planta extraíble",
+    "levelLabel": "NIVEL 09",
+    "preExtractTitle": "Tres dormitorios y 128 m² mirando al mar.",
+    "preExtractCopy": "Distribución diáfana con terraza perimetral orientada al sur y acabados en madera técnica.",
+    "extractCta": "Sacar la planta",
+    "cutawayAria": "Progreso interior Nivel 09",
+    "cutawayTitle": "Del forjado a la llave",
+    "weekLabel": "SEMANA DE OBRA",
+    "stages": {
+      "suelos": "Suelos",
+      "tabiqueria": "Tabiquería",
+      "mobiliario": "Mobiliario"
+    },
+    "rooms": {
+      "salon": "Salón 49 m²",
+      "dormitorio": "Dormitorio 21 m²",
+      "cocina": "Cocina abierta",
+      "terraza": "Terraza 22 m²"
+    }
+  },
+  "machinery": {
+    "sectionAria": "Maquinaria pesada NIVEL — Hechos para el trabajo pesado",
+    "eyebrow": "HECHOS PARA EL",
+    "headlineRed": "TRABAJO",
+    "headlineSteel": "PESADO.",
+    "copy": "Palas cargadoras, excavadoras de cadenas, grúas torre y camiones bañera propios para responder sin intermediarios en cada fase de la obra.",
+    "insetCode": "PALA CARGADORA NIVEL · 24T",
+    "insetCaption": "Maquinaria de movimiento de tierras y excavación propia · Costa del Sol",
+    "loaderBrand": "NIVEL"
+  },
+  "outro": {
+    "sectionAria": "Flota propia y cierre NIVEL Grupo Constructor",
+    "eyebrow": "NIVEL · GRUPO CONSTRUCTOR",
+    "headlineSteel": "FLOTA PROPIA.",
+    "headlineRed": "EQUIPOS PROPIOS.",
+    "copy": "Logística pesada, planta de hormigón y ejecución estructural sin subcontratas críticas de Manilva a Nerja.",
+    "truckBrand": "NIVEL",
+    "truckSubtitle": "GRUPO CONSTRUCTOR",
+    "footerCities": "MANILVA · ESTEPONA · MARBELLA · MÁLAGA · NERJA",
+    "footerSpec": "S355 · HORMIGÓN PROPIO",
+    "backToTop": "Volver arriba",
+    "cta": "Pide presupuesto"
+  },
+  "quoteModal": {
+    "eyebrow": "NIVEL · GRUPO CONSTRUCTOR",
+    "title": "Pide presupuesto",
+    "closeAria": "Cerrar diálogo de presupuesto",
+    "success": {
+      "title": "Solicitud registrada",
+      "body": "Nuestro equipo técnico en la Costa del Sol revisará los detalles de tu obra y se pondrá en contacto en menos de 24 horas laborables.",
+      "refLabel": "REF: NVL-{{code}}",
+      "backCta": "Volver a la experiencia"
+    },
+    "fields": {
+      "nameLabel": "Nombre y apellidos *",
+      "namePlaceholder": "Ej. Carlos Mendoza",
+      "companyLabel": "Empresa / Promotora",
+      "companyPlaceholder": "Promociones Costa S.L.",
+      "emailLabel": "Correo electrónico *",
+      "emailPlaceholder": "nombre@empresa.es",
+      "phoneLabel": "Teléfono",
+      "phonePlaceholder": "+34 600 000 000",
+      "scopeLabel": "Disciplina principal",
+      "messageLabel": "Detalles del proyecto (ubicación, plazos, m²) *",
+      "messagePlaceholder": "Describe brevemente el solar, superficie estimada o fase de obra..."
+    },
+    "scopes": {
+      "acero": "Estructuras de acero (S355)",
+      "hormigon": "Hormigón armado y cimentación",
+      "obraCivil": "Obra civil e infraestructuras",
+      "llaveEnMano": "Edificio residencial llave en mano"
+    },
+    "errors": {
+      "name": "Introduce tu nombre completo.",
+      "email": "Introduce un correo electrónico válido.",
+      "message": "Añade al menos 10 caracteres sobre tu proyecto."
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "submit": "Enviar solicitud"
+    }
+  }
+}
