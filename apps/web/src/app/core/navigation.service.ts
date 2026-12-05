@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import type { AnchorName } from '@steel/motion-engine';
+import { I18nService } from './i18n.service';
 import { TimelineService } from './timeline.service';
 
 export interface NavItem {
@@ -10,14 +11,18 @@ export interface NavItem {
 @Injectable({ providedIn: 'root' })
 export class NavigationService {
   private readonly timeline = inject(TimelineService);
+  private readonly i18n = inject(I18nService);
   private readonly _quoteModalOpen = signal(false);
 
-  readonly navItems: readonly NavItem[] = [
-    { id: 'obras', label: 'Obras' },
-    { id: 'maquinaria', label: 'Maquinaria' },
-    { id: 'planta', label: 'Planta' },
-    { id: 'contacto', label: 'Contacto' },
-  ];
+  readonly navItems = computed<readonly NavItem[]>(() => {
+    const items = this.i18n.dict().nav.items;
+    return [
+      { id: 'obras', label: items.obras },
+      { id: 'maquinaria', label: items.maquinaria },
+      { id: 'planta', label: items.planta },
+      { id: 'contacto', label: items.contacto },
+    ];
+  });
 
   readonly quoteModalOpen = this._quoteModalOpen.asReadonly();
 

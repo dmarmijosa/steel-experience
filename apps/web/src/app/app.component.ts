@@ -6,6 +6,7 @@ import {
   ViewChild,
   inject,
 } from '@angular/core';
+import { I18nService } from './core/i18n.service';
 import { TimelineService } from './core/timeline.service';
 import { DisciplinesKpiComponent } from './features/disciplines-kpi/disciplines-kpi.component';
 import { FleetOutroComponent } from './features/fleet-outro/fleet-outro.component';
@@ -42,6 +43,7 @@ export class AppComponent implements AfterViewInit {
   private readonly scrollRunwayRef!: ElementRef<HTMLDivElement>;
 
   private readonly timeline = inject(TimelineService);
+  readonly i18n = inject(I18nService);
   readonly state = this.timeline.state;
 
   ngAfterViewInit(): void {

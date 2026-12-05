@@ -2,7 +2,7 @@
   <section
     class="tower-hud-layer"
     [class.tower-hud-layer--dark]="isDark()"
-    aria-label="Seguimiento de obra Residencial Las Adelfas"
+    [attr.aria-label]="i18n.t('tower.sectionAria')"
   >
     @if (leftOpacity() > 0.005) {
       <aside
@@ -10,11 +10,10 @@
         [style.opacity]="leftOpacity()"
         [style.transform]="leftTransform()"
       >
-        <p class="micro-eyebrow editorial-eyebrow">RESIDENCIAL LAS ADELFAS, ESTEPONA</p>
-        <h2 class="editorial-heading">De un solar vacío a una torre de 15 plantas.</h2>
+        <p class="micro-eyebrow editorial-eyebrow">{{ i18n.t('tower.location') }}</p>
+        <h2 class="editorial-heading">{{ i18n.t('tower.heading') }}</h2>
         <p class="editorial-body">
-          Seiscientos cuarenta días, cuatro fases y el mismo equipo de principio a fin. Baja para
-          ver cómo sube, planta a planta.
+          {{ i18n.t('tower.body') }}
         </p>
       </aside>
     }
@@ -22,12 +21,12 @@
     @if (rightOpacity() > 0.005) {
       <aside
         class="telemetry-right"
-        aria-label="Telemetría de construcción día 79 a 640"
+        [attr.aria-label]="i18n.t('tower.telemetryAria')"
         [style.opacity]="rightOpacity()"
         [style.transform]="rightTransform()"
       >
         <div class="day-counter">
-          <span class="micro-eyebrow day-label">DÍA</span>
+          <span class="micro-eyebrow day-label">{{ i18n.t('tower.dayLabel') }}</span>
           <span class="day-value tabular-nums">{{ formattedDay() }}</span>
         </div>
 
@@ -47,7 +46,7 @@
                 }
               </span>
               <span class="milestone-label">{{ milestone.label }}</span>
-              <span class="milestone-day tabular-nums">día {{ milestone.targetDay }}</span>
+              <span class="milestone-day tabular-nums">{{ i18n.t('tower.milestoneDay', { day: milestone.targetDay }) }}</span>
             </li>
           }
         </ul>

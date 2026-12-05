@@ -14,14 +14,14 @@
     >
       <div class="modal-header">
         <div>
-          <p class="micro-eyebrow modal-eyebrow">NIVEL · GRUPO CONSTRUCTOR</p>
-          <h2 id="quote-modal-title" class="modal-title">Pide presupuesto</h2>
+          <p class="micro-eyebrow modal-eyebrow">{{ i18n.t('quoteModal.eyebrow') }}</p>
+          <h2 id="quote-modal-title" class="modal-title">{{ i18n.t('quoteModal.title') }}</h2>
         </div>
         <button
           type="button"
           class="modal-close"
           (click)="close()"
-          aria-label="Cerrar diálogo de presupuesto"
+          [attr.aria-label]="i18n.t('quoteModal.closeAria')"
         >
           ✕
         </button>
@@ -30,113 +30,112 @@
       @if (submitted()) {
         <div class="modal-success" role="status" aria-live="polite">
           <div class="success-badge" aria-hidden="true">✓</div>
-          <h3>Solicitud registrada</h3>
+          <h3>{{ i18n.t('quoteModal.success.title') }}</h3>
           <p>
-            Nuestro equipo técnico en la Costa del Sol revisará los detalles de tu obra y se
-            pondrá en contacto en menos de 24 horas laborables.
+            {{ i18n.t('quoteModal.success.body') }}
           </p>
-          <p class="success-ref tabular-nums">REF: NVL-{{ referenceCode() }}</p>
+          <p class="success-ref tabular-nums">{{ i18n.t('quoteModal.success.refLabel', { code: referenceCode() }) }}</p>
           <button type="button" class="btn-primary" (click)="close()">
-            Volver a la experiencia
+            {{ i18n.t('quoteModal.success.backCta') }}
           </button>
         </div>
       } @else {
         <form class="modal-form" (submit)="onSubmit($event)" novalidate>
           <div class="field-grid">
             <label class="field">
-              <span class="field-label">Nombre y apellidos *</span>
+              <span class="field-label">{{ i18n.t('quoteModal.fields.nameLabel') }}</span>
               <input
                 #firstInput
                 type="text"
                 name="name"
                 [value]="form().name"
                 (input)="updateField('name', $event)"
-                placeholder="Ej. Carlos Mendoza"
+                [placeholder]="i18n.t('quoteModal.fields.namePlaceholder')"
                 autocomplete="name"
                 required
                 [attr.aria-invalid]="errors().name ? 'true' : null"
               />
-              @if (errors().name) {
-                <span class="field-error" role="alert">{{ errors().name }}</span>
+              @if (errors().name; as nameErr) {
+                <span class="field-error" role="alert">{{ i18n.t(nameErr) }}</span>
               }
             </label>
 
             <label class="field">
-              <span class="field-label">Empresa / Promotora</span>
+              <span class="field-label">{{ i18n.t('quoteModal.fields.companyLabel') }}</span>
               <input
                 type="text"
                 name="company"
                 [value]="form().company"
                 (input)="updateField('company', $event)"
-                placeholder="Promociones Costa S.L."
+                [placeholder]="i18n.t('quoteModal.fields.companyPlaceholder')"
                 autocomplete="organization"
               />
             </label>
 
             <label class="field">
-              <span class="field-label">Correo electrónico *</span>
+              <span class="field-label">{{ i18n.t('quoteModal.fields.emailLabel') }}</span>
               <input
                 type="email"
                 name="email"
                 [value]="form().email"
                 (input)="updateField('email', $event)"
-                placeholder="nombre@empresa.es"
+                [placeholder]="i18n.t('quoteModal.fields.emailPlaceholder')"
                 autocomplete="email"
                 required
                 [attr.aria-invalid]="errors().email ? 'true' : null"
               />
-              @if (errors().email) {
-                <span class="field-error" role="alert">{{ errors().email }}</span>
+              @if (errors().email; as emailErr) {
+                <span class="field-error" role="alert">{{ i18n.t(emailErr) }}</span>
               }
             </label>
 
             <label class="field">
-              <span class="field-label">Teléfono</span>
+              <span class="field-label">{{ i18n.t('quoteModal.fields.phoneLabel') }}</span>
               <input
                 type="tel"
                 name="phone"
                 [value]="form().phone"
                 (input)="updateField('phone', $event)"
-                placeholder="+34 600 000 000"
+                [placeholder]="i18n.t('quoteModal.fields.phonePlaceholder')"
                 autocomplete="tel"
               />
             </label>
           </div>
 
           <label class="field">
-            <span class="field-label">Disciplina principal</span>
+            <span class="field-label">{{ i18n.t('quoteModal.fields.scopeLabel') }}</span>
             <select
               name="scope"
               [value]="form().scope"
               (change)="updateField('scope', $event)"
             >
-              <option value="acero">Estructuras de acero (S355)</option>
-              <option value="hormigon">Hormigón armado y cimentación</option>
-              <option value="obra-civil">Obra civil e infraestructuras</option>
-              <option value="llave-en-mano">Edificio residencial llave en mano</option>
+              <option value="acero">{{ i18n.t('quoteModal.scopes.acero') }}</option>
+              <option value="hormigon">{{ i18n.t('quoteModal.scopes.hormigon') }}</option>
+              <option value="obra-civil">{{ i18n.t('quoteModal.scopes.obraCivil') }}</option>
+              <option value="llave-en-mano">{{ i18n.t('quoteModal.scopes.llaveEnMano') }}</option>
             </select>
           </label>
 
           <label class="field">
-            <span class="field-label">Detalles del proyecto (ubicación, plazos, m²) *</span>
+            <span class="field-label">{{ i18n.t('quoteModal.fields.messageLabel') }}</span>
             <textarea
               name="message"
               rows="3"
               [value]="form().message"
               (input)="updateField('message', $event)"
-              placeholder="Describe brevemente el solar, superficie estimada o fase de obra..."
+              [placeholder]="i18n.t('quoteModal.fields.messagePlaceholder')"
               required
               [attr.aria-invalid]="errors().message ? 'true' : null"
             ></textarea>
-            @if (errors().message) {
-              <span class="field-error" role="alert">{{ errors().message }}</span>
+            @if (errors().message; as msgErr) {
+              <span class="field-error" role="alert">{{ i18n.t(msgErr) }}</span>
             }
           </label>
 
           <div class="modal-actions">
-            <button type="button" class="btn-ghost" (click)="close()">Cancelar</button>
+            <button type="button" class="btn-ghost" (click)="close()">{{ i18n.t('quoteModal.actions.cancel') }}</button>
             <button type="submit" class="btn-primary">
-              Enviar solicitud
+              {{ i18n.t('quoteModal.actions.submit') }}
               <span aria-hidden="true">→</span>
             </button>
           </div>

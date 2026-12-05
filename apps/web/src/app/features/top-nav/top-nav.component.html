@@ -9,16 +9,16 @@
       class="brand-mark"
       [class.brand-mark--visible]="state().showMiniLogo"
       (click)="onBrandClick($event)"
-      aria-label="NIVEL Grupo Constructor — Volver al inicio"
+      [attr.aria-label]="i18n.t('nav.brandAria')"
     >
-      <span class="brand-mark__letter">N</span>
-      <span class="brand-mark__ibeam" aria-hidden="true">I</span>
-      <span class="brand-mark__letter">VEL</span>
+      <span class="brand-mark__letter">{{ i18n.t('nav.brandLeft') }}</span>
+      <span class="brand-mark__ibeam" aria-hidden="true">{{ i18n.t('nav.brandCenter') }}</span>
+      <span class="brand-mark__letter">{{ i18n.t('nav.brandRight') }}</span>
     </a>
   </div>
 
-  <nav class="nav-links" aria-label="Navegación principal">
-    @for (item of nav.navItems; track item.id) {
+  <nav class="nav-links" [attr.aria-label]="i18n.t('nav.ariaLabel')">
+    @for (item of nav.navItems(); track item.id) {
       <button
         type="button"
         class="nav-link"
@@ -32,13 +32,43 @@
   </nav>
 
   <div class="top-nav__right">
+    <div
+      class="lang-switcher"
+      role="group"
+      [attr.aria-label]="i18n.t('nav.languageSwitcherAria')"
+    >
+      <button
+        type="button"
+        class="lang-btn"
+        [class.lang-btn--active]="i18n.locale() === 'es'"
+        [attr.aria-pressed]="i18n.locale() === 'es'"
+        [attr.aria-label]="i18n.t('nav.langEsAria')"
+        data-testid="lang-es"
+        (click)="i18n.setLocale('es')"
+      >
+        {{ i18n.t('nav.langEs') }}
+      </button>
+      <span class="lang-divider" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="lang-btn"
+        [class.lang-btn--active]="i18n.locale() === 'en'"
+        [attr.aria-pressed]="i18n.locale() === 'en'"
+        [attr.aria-label]="i18n.t('nav.langEnAria')"
+        data-testid="lang-en"
+        (click)="i18n.setLocale('en')"
+      >
+        {{ i18n.t('nav.langEn') }}
+      </button>
+    </div>
+
     <button
       type="button"
       class="nav-cta"
       [class.nav-cta--steel]="state().ctaVariant === 'steel'"
       (click)="nav.openQuoteModal()"
     >
-      <span>Pide presupuesto</span>
+      <span>{{ i18n.t('nav.cta') }}</span>
       <span class="nav-cta__dot" aria-hidden="true"></span>
     </button>
   </div>

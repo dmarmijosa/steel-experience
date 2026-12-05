@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { clamp, smoothstep } from '@steel/motion-engine';
+import { I18nService } from '../../core/i18n.service';
 import { ReducedMotionService } from '../../core/reduced-motion.service';
 import { TimelineService } from '../../core/timeline.service';
 
@@ -13,12 +14,19 @@ import { TimelineService } from '../../core/timeline.service';
 export class TowerTelemetryComponent {
   private readonly timeline = inject(TimelineService);
   private readonly reducedMotion = inject(ReducedMotionService);
+  readonly i18n = inject(I18nService);
 
   private readonly state = this.timeline.state;
 
   readonly isDark = computed(() => this.state().skyPhase.nightWeight >= 0.45);
 
-  readonly milestones = computed(() => this.state().telemetry.milestones);
+  readonly milestones = computed(() => {
+    const labels = this.i18n.dict().tower.milestones;
+    return this.state().telemetry.milestones.map((m) => ({
+      ...m,
+      label: labels[m.id],
+    }));
+  });
 
   readonly formattedDay = computed(() => {
     const day = Math.max(79, this.state().telemetry.currentDay);

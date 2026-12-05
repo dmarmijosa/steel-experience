@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "NIVEL — Construction Group | Structural Steel & Civil Works",
+    "description": "NIVEL Construction Group: residential buildings, structural steel, concrete, and civil works from Manilva to Nerja with our own cranes, fleet, and concrete batching plant."
+  },
+  "app": {
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "brandLeft": "N",
+    "brandCenter": "I",
+    "brandRight": "VEL",
+    "brandAria": "NIVEL Construction Group — Back to top",
+    "ariaLabel": "Main navigation",
+    "items": {
+      "obras": "Projects",
+      "maquinaria": "Machinery",
+      "planta": "Floorplan",
+      "contacto": "Contact"
+    },
+    "cta": "Request a quote",
+    "languageSwitcherAria": "Select language",
+    "langEs": "ES",
+    "langEn": "EN",
+    "langEsAria": "Switch language to Spanish",
+    "langEnAria": "Switch language to English"
+  },
+  "hero": {
+    "sectionAria": "NIVEL Construction Group Hero",
+    "blurb": "Residential buildings and civil works from Manilva to Nerja. With our own cranes, trucks, and concrete batching plant.",
+    "brandAria": "NIVEL",
+    "lockupLeft": "N",
+    "lockupCenter": "I",
+    "lockupRight": "VEL",
+    "subtitle": "CONSTRUCTION GROUP",
+    "scrollCue": "SCROLL TO RAISE THE I"
+  },
+  "specBand": {
+    "sectionAria": "Structural steel specifications",
+    "badgeLeft": "N",
+    "badgeCenter": "I",
+    "badgeRight": "VEL",
+    "badgeTag": "STRUCTURAL STEEL",
+    "headlineBefore": "We raise, assemble, and build the ",
+    "headlineAccent": "structures",
+    "headlineAfter": " that support the coast.",
+    "ctaProjects": "View projects",
+    "ctaContact": "Contact",
+    "blueprintAria": "Technical blueprint IPE profile NIVEL 300",
+    "blueprintTitle": "NIVEL 300",
+    "blueprintDims": "300 × 150 mm, S355",
+    "svgAria": "Cross-section of 300 by 150 millimeter S355 structural steel I-beam",
+    "svgDimHeight": "300",
+    "svgDimWidth": "150",
+    "svgGrade": "S355",
+    "body": "Structure, envelopes, and civil works with our own cranes, trucks, and concrete batching plant, from Manilva to Nerja.",
+    "linkMachinery": "Machinery",
+    "linkPlant": "Concrete plant",
+    "linkCareers": "Work with us",
+    "marquee": "STRUCTURAL STEEL"
+  },
+  "disciplines": {
+    "sectionAria": "Three trades and project metrics",
+    "eyebrow": "INTEGRATED CAPABILITY",
+    "title": "Three trades. One single team.",
+    "cards": {
+      "concrete": {
+        "index": "01",
+        "title": "Concrete",
+        "desc": "Deep foundations, post-tensioned slabs, and our own concrete batching plant."
+      },
+      "steel": {
+        "index": "02",
+        "title": "Steel",
+        "desc": "Fabrication and erection of long-span, precision S355 structural steelwork."
+      },
+      "civil": {
+        "index": "03",
+        "title": "Civil works",
+        "desc": "Coastal siteworks, retaining walls, and roadways with our own fleet and machinery."
+      }
+    },
+    "kpis": {
+      "cranesLabel": "tower cranes on site",
+      "homesLabel": "homes under construction",
+      "incidentsLabel": "lost-time incidents"
+    },
+    "callout": {
+      "headlineBefore": "Got something ",
+      "headlineAccent": "heavy",
+      "headlineAfter": " to lift?",
+      "cta": "Talk to engineering"
+    },
+    "marquee": {
+      "steel": "STRUCTURAL STEEL",
+      "concrete": "CONCRETE",
+      "civil": "CIVIL WORKS",
+      "sep": "I"
+    }
+  },
+  "tower": {
+    "sectionAria": "Residencial Las Adelfas construction progress",
+    "location": "RESIDENCIAL LAS ADELFAS, ESTEPONA",
+    "heading": "From an empty plot to a 15-story tower.",
+    "body": "Six hundred forty days, four phases, and the same team from start to finish. Scroll down to watch it rise, floor by floor.",
+    "telemetryAria": "Construction telemetry day 79 to 640",
+    "dayLabel": "DAY",
+    "milestoneDay": "day {{day}}",
+    "milestones": {
+      "cimentacion": "Foundation",
+      "estructura": "Structure",
+      "cerramientos": "Envelope",
+      "entrega": "Key handover"
+    }
+  },
+  "floorplan": {
+    "sectionAria": "Level 09 Inspection — Extractable floorplan",
+    "levelLabel": "LEVEL 09",
+    "preExtractTitle": "Three bedrooms and 128 m² facing the sea.",
+    "preExtractCopy": "Open-plan layout with a south-facing wrap-around terrace and engineered timber finishes.",
+    "extractCta": "Extract floorplan",
+    "cutawayAria": "Level 09 interior build progress",
+    "cutawayTitle": "From slab to turnkey",
+    "weekLabel": "BUILD WEEK",
+    "stages": {
+      "suelos": "Flooring",
+      "tabiqueria": "Partitions",
+      "mobiliario": "Furnishings"
+    },
+    "rooms": {
+      "salon": "Living Room 49 m²",
+      "dormitorio": "Bedroom 21 m²",
+      "cocina": "Open Kitchen",
+      "terraza": "Terrace 22 m²"
+    }
+  },
+  "machinery": {
+    "sectionAria": "NIVEL Heavy Machinery — Built for heavy work",
+    "eyebrow": "BUILT FOR",
+    "headlineRed": "HEAVY",
+    "headlineSteel": "WORK.",
+    "copy": "Our own wheel loaders, crawler excavators, tower cranes, and tipper trucks to deliver directly at every stage of the build.",
+    "insetCode": "NIVEL WHEEL LOADER · 24T",
+    "insetCaption": "In-house earthmoving and excavation machinery · Costa del Sol",
+    "loaderBrand": "NIVEL"
+  },
+  "outro": {
+    "sectionAria": "Own fleet and closing — NIVEL Construction Group",
+    "eyebrow": "NIVEL · CONSTRUCTION GROUP",
+    "headlineSteel": "OWN FLEET.",
+    "headlineRed": "OWN EQUIPMENT.",
+    "copy": "Heavy logistics, concrete batching plant, and structural execution without critical subcontractors from Manilva to Nerja.",
+    "truckBrand": "NIVEL",
+    "truckSubtitle": "CONSTRUCTION GROUP",
+    "footerCities": "MANILVA · ESTEPONA · MARBELLA · MÁLAGA · NERJA",
+    "footerSpec": "S355 · OWN CONCRETE PLANT",
+    "backToTop": "Back to top",
+    "cta": "Request a quote"
+  },
+  "quoteModal": {
+    "eyebrow": "NIVEL · CONSTRUCTION GROUP",
+    "title": "Request a quote",
+    "closeAria": "Close quote dialog",
+    "success": {
+      "title": "Request submitted",
+      "body": "Our engineering team on the Costa del Sol will review your project details and get back to you within 24 business hours.",
+      "refLabel": "REF: NVL-{{code}}",
+      "backCta": "Return to experience"
+    },
+    "fields": {
+      "nameLabel": "Full name *",
+      "namePlaceholder": "e.g. Carlos Mendoza",
+      "companyLabel": "Company / Developer",
+      "companyPlaceholder": "Costa Developments Ltd.",
+      "emailLabel": "Email address *",
+      "emailPlaceholder": "name@company.com",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+34 600 000 000",
+      "scopeLabel": "Primary discipline",
+      "messageLabel": "Project details (location, schedule, m²) *",
+      "messagePlaceholder": "Briefly describe the site, estimated floor area, or construction phase..."
+    },
+    "scopes": {
+      "acero": "Structural steel (S355)",
+      "hormigon": "Reinforced concrete & foundations",
+      "obraCivil": "Civil works & infrastructure",
+      "llaveEnMano": "Turnkey residential building"
+    },
+    "errors": {
+      "name": "Please enter your full name.",
+      "email": "Please enter a valid email address.",
+      "message": "Please provide at least 10 characters about your project."
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "submit": "Submit request"
+    }
+  }
+}

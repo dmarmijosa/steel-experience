@@ -8,6 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { I18nService, type TranslationKey } from '../../core/i18n.service';
 import { NavigationService } from '../../core/navigation.service';
 
 interface QuoteFormState {
@@ -20,9 +21,9 @@ interface QuoteFormState {
 }
 
 interface QuoteFormErrors {
-  name?: string;
-  email?: string;
-  message?: string;
+  name?: TranslationKey;
+  email?: TranslationKey;
+  message?: TranslationKey;
 }
 
 @Component({
@@ -37,6 +38,7 @@ export class QuoteModalComponent {
   @ViewChild('firstInput') private firstInputRef?: ElementRef<HTMLInputElement>;
 
   readonly nav = inject(NavigationService);
+  readonly i18n = inject(I18nService);
 
   readonly form = signal<QuoteFormState>({
     name: '',
@@ -107,13 +109,13 @@ export class QuoteModalComponent {
     const nextErrors: QuoteFormErrors = {};
 
     if (current.name.trim().length < 2) {
-      nextErrors.name = 'Introduce tu nombre completo.';
+      nextErrors.name = 'quoteModal.errors.name';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email.trim())) {
-      nextErrors.email = 'Introduce un correo electrónico válido.';
+      nextErrors.email = 'quoteModal.errors.email';
     }
     if (current.message.trim().length < 10) {
-      nextErrors.message = 'Añade al menos 10 caracteres sobre tu proyecto.';
+      nextErrors.message = 'quoteModal.errors.message';
     }
 
     if (Object.keys(nextErrors).length > 0) {

@@ -1,23 +1,30 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { clamp, smoothstep } from '@steel/motion-engine';
 import type { ProjectedAnchor } from '@steel/scene-engine';
+import { I18nService } from '../../core/i18n.service';
 import { ReducedMotionService } from '../../core/reduced-motion.service';
 import { TimelineService } from '../../core/timeline.service';
 import { WebglCapabilityService } from '../../core/webgl-capability.service';
 
+type RoomId = 'salon' | 'dormitorio' | 'cocina' | 'terraza';
+
 interface FallbackRoomBadge {
-  readonly id: string;
+  readonly id: RoomId;
   readonly label: string;
   readonly leftPct: number;
   readonly topPct: number;
 }
 
-const FALLBACK_ROOM_BADGES: readonly FallbackRoomBadge[] = [
-  { id: 'salon', label: 'Salón 49 m²', leftPct: 44, topPct: 42 },
-  { id: 'dormitorio', label: 'Dormitorio 21 m²', leftPct: 62, topPct: 36 },
-  { id: 'cocina', label: 'Cocina abierta', leftPct: 38, topPct: 58 },
-  { id: 'terraza', label: 'Terraza 22 m²', leftPct: 58, topPct: 62 },
+const FALLBACK_ROOM_POSITIONS: readonly { readonly id: RoomId; readonly leftPct: number; readonly topPct: number }[] = [
+  { id: 'salon', leftPct: 44, topPct: 42 },
+  { id: 'dormitorio', leftPct: 62, topPct: 36 },
+  { id: 'cocina', leftPct: 38, topPct: 58 },
+  { id: 'terraza', leftPct: 58, topPct: 62 },
 ];
+
+function isRoomId(id: string): id is RoomId {
+  return id === 'salon' || id === 'dormitorio' || id === 'cocina' || id === 'terraza';
+}
 
 @Component({
   selector: 'steel-floorplan-hud',
@@ -30,8 +37,15 @@ export class FloorplanHudComponent {
   private readonly timeline = inject(TimelineService);
   private readonly webgl = inject(WebglCapabilityService);
   private readonly reducedMotion = inject(ReducedMotionService);
+  readonly i18n = inject(I18nService);
 
-  readonly fallbackBadges = FALLBACK_ROOM_BADGES;
+  readonly fallbackBadges = computed<readonly FallbackRoomBadge[]>(() => {
+    const rooms = this.i18n.dict().floorplan.rooms;
+    return FALLBACK_ROOM_POSITIONS.map((pos) => ({
+      ...pos,
+      label: rooms[pos.id],
+    }));
+  });
 
   readonly floorplan = computed(() => this.timeline.state().telemetry.floorplan);
 
@@ -74,6 +88,7 @@ export class FloorplanHudComponent {
   );
 
   readonly clampedProjectedAnchors = computed<readonly ProjectedAnchor[]>(() => {
+    const rooms = this.i18n.dict().floorplan.rooms;
     const vw = typeof window !== 'undefined' ? window.innerWidth : 1920;
     const vh = typeof window !== 'undefined' ? window.innerHeight : 1080;
     const isMobile = vw < 768;
@@ -93,8 +108,11 @@ export class FloorplanHudComponent {
           clampedY = Math.max(minY, vh - 216);
         }
 
+        const localizedLabel = isRoomId(anchor.id) ? rooms[anchor.id] : anchor.label;
+
         return {
           ...anchor,
+          label: localizedLabel,
           x: Math.round(clampedX),
           y: Math.round(clampedY),
         };

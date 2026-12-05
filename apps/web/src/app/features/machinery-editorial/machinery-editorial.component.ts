@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { clamp, easeOutPower4, inverseLerp, smoothstep } from '@steel/motion-engine';
+import { I18nService } from '../../core/i18n.service';
 import { ReducedMotionService } from '../../core/reduced-motion.service';
 import { TimelineService } from '../../core/timeline.service';
 import { WebglCapabilityService } from '../../core/webgl-capability.service';
@@ -14,6 +15,7 @@ import { WebglCapabilityService } from '../../core/webgl-capability.service';
 export class MachineryEditorialComponent {
   private readonly timeline = inject(TimelineService);
   private readonly reducedMotion = inject(ReducedMotionService);
+  readonly i18n = inject(I18nService);
   readonly webgl = inject(WebglCapabilityService);
 
   // Enters after S07 exits at 0.852; exits cleanly at 0.954 before S09 enters
